@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-label="Elevation view of the lake sites: both lie just under the ground surface above the extended beam axis, Two Harbors 5.4 km above the axis line at 633 km and Lake Vermilion 0.34 km above it at 740 km; the chords from the target dip 2.853 and 3.314 degrees against 3.341 degrees for the axis.">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-label="Elevation view of the lake sites: both lie just under the ground surface above the extended beam axis, Two Harbors 5.4 km above the axis line at 633 km and Lake Vermilion 0.31 km above it at 740 km; the chords from the target dip 2.853 and 3.317 degrees against 3.341 degrees for the axis.">
 <style>
   svg { font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
   text { font-size: 12px; fill: #1d2126; }
@@ -16,7 +16,7 @@
   </defs>
   <path d="M 30 126 C 260 128, 540 180, 700 300 C 760 345, 800 368, 850 390 L 850 470 L 30 470 Z" fill="rgba(201,183,156,0.22)" stroke="none"/>
   <path d="M 30 126 C 260 128, 540 180, 700 300 C 760 345, 800 368, 850 390" fill="none" stroke="#c9b79c" stroke-width="2"/>
-  <text class="small" x="200" y="112">ground surface (Earth curvature exaggerated); the lake points are 100 ft below the water surface</text>
+  <text class="small" x="200" y="112">ground surface (Earth curvature exaggerated); the lake points are 200 ft (Vermilion) and 100 ft (Two Harbors) below the water surface</text>
   <line x1="90" y1="170" x2="420" y2="170" stroke="#1d2126" stroke-width="1" stroke-dasharray="2 4"/>
   <text class="small" x="190" y="164">local horizontal at the target</text>
   <line class="beam" x1="90" y1="170" x2="845" y2="355" stroke-width="2.5" marker-end="url(#arrbeamL2)"/>
@@ -29,9 +29,9 @@
   <!-- callout -->
   <text class="small" x="40" y="272" font-weight="600">dip below the local horizontal at the target</text>
   <text class="mono" x="40" y="290">2.853°</text><text class="small" x="96" y="290">to Two Harbors (dashed arc)</text>
-  <text class="mono" x="40" y="306">3.314°</text><text class="small" x="96" y="306">to Lake Vermilion (solid arc)</text>
+  <text class="mono" x="40" y="306">3.317°</text><text class="small" x="96" y="306">to Lake Vermilion (solid arc)</text>
   <text class="mono beamtext" x="40" y="322">3.341°</text><text class="small" x="96" y="322">beam axis (blue arc)</text>
-  <text class="small" x="40" y="346">Two Harbors chord arrives rising 2.846°; Lake Vermilion chord arrives rising 3.343°</text>
+  <text class="small" x="40" y="346">Two Harbors chord arrives rising 2.846°; Lake Vermilion chord arrives rising 3.341°</text>
   <text class="small" x="40" y="360">height-datum step (MSL → ellipsoid): −1.45 m (Two Harbors), −1.80 m (Vermilion) of chord</text>
   <!-- sites -->
   <circle cx="90" cy="170" r="6" fill="#0b6e8f"/>
@@ -43,7 +43,7 @@
   <text class="small" x="572" y="200">633 km along, 5,389 m above the extended axis</text>
   <circle cx="715" cy="310" r="5" fill="#ffffff" stroke="#1d2126" stroke-width="1.8"/>
   <text x="880" y="274" text-anchor="end">Lake Vermilion</text>
-  <text class="small" x="880" y="288" text-anchor="end">740 km along, 341 m above the extended axis</text>
+  <text class="small" x="880" y="288" text-anchor="end">740 km along, 310 m above the extended axis</text>
   <rect x="687" y="313" width="26" height="26" fill="#ffffff" stroke="#0b6e8f" stroke-width="2"/>
   <text x="640" y="372" text-anchor="middle">MINOS FD</text>
   <text class="small" x="640" y="386" text-anchor="middle">705 m underground, on the axis</text>

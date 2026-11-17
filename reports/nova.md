@@ -1,6 +1,6 @@
 # NOvA NuMI -> Ash River timing offsets: time-of-flight report
 
-Generated 2026-11-09T12:23:35-06:00 by gps-tof 0.8.0.
+Generated 2026-11-17T13:22:59-06:00 by gps-tof 0.8.0.
 
 
 ## Settings
@@ -31,7 +31,7 @@ Generated 2026-11-09T12:23:35-06:00 by gps-tof 0.8.0.
 | fd1 | Ash River Ant-1 (FD front-face centre) | 48° 22' 42.9468" N | 92° 49' 52.6158" W | 348.000 | ellipsoid | 348.000 | +0, +0, -19.8 |
 | fd2 | Ash River Ant-2 fix, front face via -19.8 m (antenna-derived, superseded) | 48° 22' 42.9468" N | 92° 49' 52.6158" W | 348.638 | ellipsoid | 348.638 | +0, +0, -19.8 |
 | fd3 | Ash River Ant-3 (FD front-face centre) | 48° 22' 42.9850" N | 92° 49' 52.6583" W | 350.346 | ellipsoid | 350.346 | +0, +0, -19.8 |
-| vermilion | Lake Vermilion (100 ft below the surface) | 47° 50' 49.4300" N | 92° 17' 46.3400" W | 383.440 | msl | 352.548 | +0, +0, +0 |
+| vermilion | Lake Vermilion (200 ft below the surface) | 47° 50' 49.4300" N | 92° 17' 46.3400" W | 352.958 | msl | 322.066 | +0, +0, +0 |
 | two-harbors | Lake Superior, Two Harbors (100 ft below the surface) | 46° 59' 55.2000" N | 91° 38' 16.6500" W | 152.735 | msl | 123.632 | +0, +0, +0 |
 | minos-fd | MINOS Far Detector (supermodule midpoint, Soudan) | 47° 49' 12.9612" N | 92° 14' 29.0832" W | -248.400 | ellipsoid | -248.400 | +0, +0, +0 |
 | nd-left | NOvA ND upstream face centre (Fermilab alignment survey), left edge | 41° 50' 24.3203" N | 88° 16' 13.8777" W | 96.572 | ellipsoid | 96.572 | +0, +0, +0 |
@@ -70,7 +70,7 @@ Every site endpoint relative to the axis: the off-axis angle is measured at the 
 | fd1 | Ash River Ant-1 (FD front-face centre) | 14.5756 | 0.83512 | 810,478.470 | 11,814.007 | -11,051.359 | -4,175.910 | -110.70 |
 | fd2 | Ash River Ant-2 fix, front face via -19.8 m (antenna-derived, superseded) | 14.5753 | 0.83510 | 810,478.514 | 11,813.783 | -11,051.360 | -4,175.273 | -110.70 |
 | fd3 | Ash River Ant-3 (FD front-face centre) | 14.5748 | 0.83508 | 810,480.077 | 11,813.444 | -11,051.603 | -4,173.670 | -110.69 |
-| vermilion | Lake Vermilion (100 ft below the surface) | 3.1739 | 0.18185 | 739,878.006 | 2,348.293 | -2,323.438 | +340.763 | -81.66 |
+| vermilion | Lake Vermilion (200 ft below the surface) | 3.1682 | 0.18152 | 739,876.243 | 2,344.064 | -2,323.431 | +310.332 | -82.39 |
 | two-harbors | Lake Superior, Two Harbors (100 ft below the surface) | 8.5068 | 0.48741 | 633,419.990 | 5,388.531 | +19.357 | +5,388.496 | 0.21 |
 | minos-fd | MINOS Far Detector (supermodule midpoint, Soudan) | 0.0000 | 0.00000 | 735,344.614 | 0.000 | +0.000 | +0.000 | - |
 | nd-left | NOvA ND upstream face centre (Fermilab alignment survey), left edge | 14.1325 | 0.80973 | 994.350 | 14.054 | -13.573 | -3.643 | -105.03 |
@@ -94,8 +94,8 @@ Every site endpoint relative to the axis: the off-axis angle is measured at the 
 | MCZERO -> ND upstream face (surveyed; stationing 993.350 m) | 993.424 | 3.313707 | 212.077 | 100,132.459 | 100,132 | 12.2059 |
 | ND at the quoted 1015 m -> FD (superseded ND placement) | 809,494.148 | 2,700.181830 | 172,811.637 | 272,732.019 | 272,732 | 14.5618 |
 | ND under the mast -> FD from the Ant-2 fix (superseded 2014-note geometry) | 809,616.263 | 2,700.589164 | 172,837.706 | 272,758.088 | 272,758 | 14.5812 |
-| NuMI target -> Lake Vermilion (-100 ft) | 739,881.733 | 2,467.979809 | 157,950.708 | 257,871.089 | 257,871 | 3.1739 |
-| ND upstream face -> Lake Vermilion (-100 ft) | 738,887.353 | 2,464.662914 | 157,738.426 | 257,658.808 | 257,659 | 3.1634 |
+| NuMI target -> Lake Vermilion (-200 ft) | 739,879.956 | 2,467.973881 | 157,950.328 | 257,870.710 | 257,871 | 3.1682 |
+| ND upstream face -> Lake Vermilion (-200 ft) | 738,885.576 | 2,464.656986 | 157,738.047 | 257,658.429 | 257,658 | 3.1576 |
 | NuMI target -> Lake Superior, Two Harbors (-100 ft) | 633,442.910 | 2,112.938110 | 135,228.039 | 235,148.421 | 235,148 | 8.5068 |
 | ND upstream face -> Lake Superior, Two Harbors (-100 ft) | 632,448.627 | 2,109.621539 | 135,015.779 | 234,936.160 | 234,936 | 8.5261 |
 | NuMI target -> MINOS FD (validation of the target position) | 735,344.614 | 2,452.845607 | 156,982.119 | 256,902.501 | 256,903 | 0.0000 |
@@ -113,7 +113,7 @@ Angle at the vertex site between two chords, from the fully corrected endpoints.
 | Target: ND at the quoted 1015 m vs surveyed ND | NuMI target (TDR 1998) upstream face | ND placed 1015 m along the beam (quoted placement, superseded by the survey) | NOvA ND upstream face centre (Fermilab alignment survey) | 8.7139 | 0.499271 | -0.2374 | -8.7107 | 12.4658 | 12.1935 |
 | Target: ND under the mast (2014 note) vs surveyed ND | NuMI target (TDR 1998) upstream face | ND endpoint if it were under the MINOS mast (105 + 15 m down) | NOvA ND upstream face centre (Fermilab alignment survey) | 9.0840 | 0.520476 | 0.5638 | -9.0665 | 13.3426 | 12.1935 |
 | Target: FD from the Ant-2 fix vs surveyed FD | NuMI target (TDR 1998) upstream face | Ash River Ant-2 fix, front face via -19.8 m (antenna-derived, superseded) | NOvA FD upstream face centre (Fermilab alignment survey) | 0.0223 | 0.001275 | 0.0162 | 0.0152 | 14.5753 | 14.5547 |
-| Target: ND vs Lake Vermilion | NuMI target (TDR 1998) upstream face | NOvA ND upstream face centre (Fermilab alignment survey) | Lake Vermilion (100 ft below the surface) | 9.4386 | 0.540792 | 8.4915 | 4.1208 | 12.1935 | 3.1739 |
+| Target: ND vs Lake Vermilion | NuMI target (TDR 1998) upstream face | NOvA ND upstream face centre (Fermilab alignment survey) | Lake Vermilion (200 ft below the surface) | 9.4207 | 0.539767 | 8.4915 | 4.0797 | 12.1935 | 3.1682 |
 | Target: ND vs Lake Superior (Two Harbors) | NuMI target (TDR 1998) upstream face | NOvA ND upstream face centre (Fermilab alignment survey) | Lake Superior, Two Harbors (100 ft below the surface) | 16.8551 | 0.965725 | 11.6647 | 12.1668 | 12.1935 | 8.5068 |
 
 
@@ -211,18 +211,18 @@ Angle at the vertex site between two chords, from the fully corrected endpoints.
 
 | quantity | value |
 |:---|:---|
-| opening angle | 9.4386 mrad = 0.540792° = 0° 32' 26.851" |
+| opening angle | 9.4207 mrad = 0.539767° = 0° 32' 23.160" |
 | chord a: vertex → NOvA ND upstream face centre (Fermilab alignment survey) | L = 994.424 m, azimuth 335.42658°, elevation -3.55027° |
-| chord b: vertex → Lake Vermilion (100 ft below the surface) | L = 739,881.733 m, azimuth 335.91399°, elevation -3.31416° |
-| horizontal / vertical components at the vertex | Δazimuth 0.48740° (8.4915 mrad), Δelevation 0.23611° (4.1208 mrad) |
-| NOvA ND upstream face centre (Fermilab alignment survey) transverse to the line vertex → Lake Vermilion (100 ft below the surface) | 9.386 m (along it: 994.380 m) |
-| Lake Vermilion (100 ft below the surface) transverse to the line vertex → NOvA ND upstream face centre (Fermilab alignment survey) | 6,983.346 m |
-| chord b − chord a | +738,887.309 m = +2,464.662766 µs = +157,738.417 ticks |
-| path vertex → a → b minus direct vertex → b | 0.0444 m |
+| chord b: vertex → Lake Vermilion (200 ft below the surface) | L = 739,879.956 m, azimuth 335.91399°, elevation -3.31652° |
+| horizontal / vertical components at the vertex | Δazimuth 0.48740° (8.4915 mrad), Δelevation 0.23375° (4.0797 mrad) |
+| NOvA ND upstream face centre (Fermilab alignment survey) transverse to the line vertex → Lake Vermilion (200 ft below the surface) | 9.368 m (along it: 994.380 m) |
+| Lake Vermilion (200 ft below the surface) transverse to the line vertex → NOvA ND upstream face centre (Fermilab alignment survey) | 6,970.087 m |
+| chord b − chord a | +738,885.532 m = +2,464.656839 µs = +157,738.038 ticks |
+| path vertex → a → b minus direct vertex → b | 0.0442 m |
 | chord a vs beam axis (NuMI beam axis (target -> MINOS FD)) | 12.1935 mrad (right -11.6301, up -3.6642) |
-| chord b vs beam axis | 3.1739 mrad (right -3.1403, up +0.4606) |
+| chord b vs beam axis | 3.1682 mrad (right -3.1403, up +0.4194) |
 | NOvA ND upstream face centre (Fermilab alignment survey) off-axis at the axis origin | 12.1935 mrad, 12.125 m transverse |
-| Lake Vermilion (100 ft below the surface) off-axis at the axis origin | 3.1739 mrad, 2,348.293 m transverse |
+| Lake Vermilion (200 ft below the surface) off-axis at the axis origin | 3.1682 mrad, 2,344.064 m transverse |
 
 
 ### Target: ND vs Lake Superior (Two Harbors)
@@ -311,15 +311,15 @@ Opening angle Target: ND under the mast (2014 note) vs surveyed ND: vertex NuMI 
 | top | 7.0697 | 0.405064 | +0.5652 | -7.0471 | 7.030 | 11.7457 |
 | bottom | 11.1002 | 0.635994 | +0.5624 | -11.0859 | 11.038 | 12.9444 |
 
-Opening angle Target: ND vs Lake Vermilion: vertex NuMI target (TDR 1998) upstream face, other chord to Lake Vermilion (100 ft below the surface), for each point of this face.
+Opening angle Target: ND vs Lake Vermilion: vertex NuMI target (TDR 1998) upstream face, other chord to Lake Vermilion (200 ft below the surface), for each point of this face.
 
 | point | opening angle (mrad) | (deg) | horizontal (mrad) | vertical (mrad) | transverse to other chord (m) | chord vs beam axis (mrad) |
 |:---|---:|---:|---:|---:|---:|---:|
-| left | 11.2894 | 0.646834 | +10.5110 | +4.1192 | 11.226 | 14.1325 |
-| center | 9.4386 | 0.540792 | +8.4915 | +4.1208 | 9.386 | 12.1935 |
-| right | 7.6732 | 0.439642 | +6.4719 | +4.1222 | 7.630 | 10.2854 |
-| top | 8.7468 | 0.501157 | +8.4907 | +2.1014 | 8.698 | 11.7457 |
-| bottom | 10.4796 | 0.600439 | +8.4924 | +6.1402 | 10.421 | 12.9444 |
+| left | 11.2744 | 0.645977 | +10.5110 | +4.0781 | 11.212 | 14.1325 |
+| center | 9.4207 | 0.539767 | +8.4915 | +4.0797 | 9.368 | 12.1935 |
+| right | 7.6512 | 0.438380 | +6.4719 | +4.0810 | 7.608 | 10.2854 |
+| top | 8.7370 | 0.500595 | +8.4907 | +2.0603 | 8.688 | 11.7457 |
+| bottom | 10.4556 | 0.599061 | +8.4924 | +6.0991 | 10.397 | 12.9444 |
 
 Opening angle Target: ND vs Lake Superior (Two Harbors): vertex NuMI target (TDR 1998) upstream face, other chord to Lake Superior, Two Harbors (100 ft below the surface), for each point of this face.
 
@@ -1467,7 +1467,7 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | linear sum of combined items | 6.712 ticks = 104.9 ns |
 
 
-## Baseline: NuMI target -> Lake Vermilion (-100 ft)
+## Baseline: NuMI target -> Lake Vermilion (-200 ft)
 
 
 ### Source: NuMI target (TDR 1998) upstream face
@@ -1489,22 +1489,22 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | notes | Design position. As-built target (LE/ME configurations) differs at the metre level; the chord to the MINOS far detector agrees with the published 735,338 m to 6 m. |
 
 
-### Target: Lake Vermilion (100 ft below the surface)
+### Target: Lake Vermilion (200 ft below the surface)
 
 | quantity | value |
 |:---|:---|
 | latitude | 47° 50' 49.4300" N  (47.847063889°) |
 | longitude | 92° 17' 46.3400" W  (-92.296205556°, east positive) |
-| height as given | 383.440 m (msl) |
+| height as given | 352.958 m (msl) |
 | geoid separation N | -30.892 m |
-| ellipsoidal height h | 352.548 m |
+| ellipsoidal height h | 322.066 m |
 | surveyed point -> endpoint (E, N, U) | +0.000, +0.000, +0.000 m |
-| ECEF of surveyed point | (-171824.466, -4285132.713, 4705742.418) m |
-| ECEF of endpoint | (-171824.466, -4285132.713, 4705742.418) m |
-| endpoint geodetic | 47.847063889°, -92.296205556°, h = 352.548 m |
+| ECEF of surveyed point | (-171823.647, -4285112.273, 4705719.820) m |
+| ECEF of endpoint | (-171823.647, -4285112.273, 4705719.820) m |
+| endpoint geodetic | 47.847063889°, -92.296205556°, h = 322.066 m |
 | uncertainties | height_m = 1, offset_m = 5 |
 | source | Coordinates supplied by A. Norman (2026-11-09); surface 1,358 ft (Lake Vermilion, MN DNR / Vermilion Dam); GEOID18 |
-| notes | Depth -100 ft taken as 100 ft below the lake surface; lake level varies 1,356-1,360 ft (+-0.6 m). |
+| notes | Depth -200 ft taken as 200 ft below the lake surface; lake level varies 1,356-1,360 ft (+-0.6 m). |
 
 
 ### Result
@@ -1513,12 +1513,12 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 |:---|:---|
 | Earth model | wgs84 |
 | offset normal | geodetic |
-| chord length L | 739,881.7331 m |
-| time of flight t = L/c | 2,467.979809 µs |
+| chord length L | 739,879.9562 m |
+| time of flight t = L/c | 2,467.973881 µs |
 | clock | 64.0000 MHz (15.6250 ns/tick, 4.6843 m/tick) |
-| ticks (exact) | 157,950.7077 |
-| ticks (round) | 157,951  (residual +4.57 ns) |
-| legacy units (500 ns) | 4,935.9596 |
+| ticks (exact) | 157,950.3284 |
+| ticks (round) | 157,950  (residual -5.13 ns) |
+| legacy units (500 ns) | 4,935.9478 |
 
 
 ### Correction ledger
@@ -1527,9 +1527,9 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 
 | step | applied | L (m) | ΔL (m) | Δt (ns) | Δticks | cum. Δticks |
 |:---|:---|---:|---:|---:|---:|---:|
-| reference model | spherical Earth, R = 6378137.000 m; heights as given; surveyed points, no offsets | 740,693.015 | +0.000 | +0.00 | +0.000 | +0.000 |
-| Earth model | WGS84 ellipsoid; heights as given; surveyed points, no offsets | 739,883.535 | -809.480 | -2,700.13 | -172.809 | +0.000 |
-| height datum | Lake Vermilion (100 ft below the surface): MSL altitude 383.440 m -> ellipsoidal 352.548 m (geoid separation -30.892 m) | 739,881.733 | -1.802 | -6.01 | -0.385 | -0.385 |
+| reference model | spherical Earth, R = 6378137.000 m; heights as given; surveyed points, no offsets | 740,691.237 | +0.000 | +0.00 | +0.000 | +0.000 |
+| Earth model | WGS84 ellipsoid; heights as given; surveyed points, no offsets | 739,881.757 | -809.480 | -2,700.13 | -172.809 | +0.000 |
+| height datum | Lake Vermilion (200 ft below the surface): MSL altitude 352.958 m -> ellipsoidal 322.066 m (geoid separation -30.892 m) | 739,879.956 | -1.801 | -6.01 | -0.384 | -0.384 |
 
 
 ### Timing shifts and combined offset
@@ -1540,11 +1540,11 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 
 | quantity | value |
 |:---|:---|
-| time of flight | 2,467.979809 µs = 157,950.708 ticks |
+| time of flight | 2,467.973881 µs = 157,950.328 ticks |
 | sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
 | Sagnac included | no |
-| total offset | 4,029.235773 µs = 257,871.089 ticks |
-| total, integer (round) | 257,871 ticks (residual -1.40 ns) |
+| total offset | 4,029.229846 µs = 257,870.710 ticks |
+| total, integer (round) | 257,871 ticks (residual +4.53 ns) |
 
 
 ### Trigger window
@@ -1552,8 +1552,8 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | quantity | value |
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
-| relative to flight time only | [156,670.71, 159,870.71) ticks |
-| relative to flight time + shifts | [256,591.09, 259,791.09) ticks |
+| relative to flight time only | [156,670.33, 159,870.33) ticks |
+| relative to flight time + shifts | [256,590.71, 259,790.71) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -1563,18 +1563,18 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | quantity | value |
 |:---|:---|
 | geocentric central angle | 6.66098° |
-| surface arc at mean radius | 740,295.7 m |
-| arc − chord | 414.00 m (88.38 ticks) |
-| sagitta | 10,755.0 m |
-| deepest point of chord | h = -10,493.6 m at 50 % of the path |
+| surface arc at mean radius | 740,293.9 m |
+| arc − chord | 413.92 m (88.36 ticks) |
+| sagitta | 10,754.9 m |
+| deepest point of chord | h = -10,508.8 m at 50 % of the path |
 | azimuth at source (from North) | 335.91399° |
-| elevation at source | -3.31416° (negative = dips below horizontal) |
+| elevation at source | -3.31652° (negative = dips below horizontal) |
 | back azimuth at target | 153.06735° |
-| elevation at target | 3.34306° (positive = arrives rising) |
-| target in source ENU frame | E -301,446.4, N 674,333.4, U -42,773.1 m |
-| opening angle chord vs beam axis (NuMI beam axis (target -> MINOS FD)) | 3.1739 mrad = 0.181850° (right -3.1403, up +0.4606 mrad) |
+| elevation at target | 3.34070° (positive = arrives rising) |
+| target in source ENU frame | E -301,444.9, N 674,330.2, U -42,803.4 m |
+| opening angle chord vs beam axis (NuMI beam axis (target -> MINOS FD)) | 3.1682 mrad = 0.181523° (right -3.1403, up +0.4194 mrad) |
 | source off-axis at the axis origin | 0.0000 mrad; 0.000 m along, 0.000 m transverse (right +0.000, up +0.000) |
-| target off-axis at the axis origin | 3.1739 mrad; 739,878.006 m along, 2,348.293 m transverse (right -2,323.438, up +340.763) |
+| target off-axis at the axis origin | 3.1682 mrad; 739,876.243 m along, 2,344.064 m transverse (right -2,323.431, up +310.332) |
 
 
 ### Effects outside the geometric flight time
@@ -1591,17 +1591,17 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 
 | variation | ΔL (m) | Δt (ns) | Δticks |
 |:---|---:|---:|---:|
-| NuMI target (TDR 1998) upstream face: height +1 m | +0.0578 | +0.193 | +0.0123 |
+| NuMI target (TDR 1998) upstream face: height +1 m | +0.0579 | +0.193 | +0.0124 |
 | NuMI target (TDR 1998) upstream face: latitude +1" | -28.1200 | -93.798 | -6.0031 |
-| NuMI target (TDR 1998) upstream face: longitude +1" | +9.4016 | +31.361 | +2.0071 |
+| NuMI target (TDR 1998) upstream face: longitude +1" | +9.4016 | +31.360 | +2.0071 |
 | NuMI target (TDR 1998) upstream face: endpoint +1 m East | +0.4074 | +1.359 | +0.0870 |
 | NuMI target (TDR 1998) upstream face: endpoint +1 m North | -0.9114 | -3.040 | -0.1946 |
-| Lake Vermilion (100 ft below the surface): height +1 m | +0.0583 | +0.195 | +0.0124 |
-| Lake Vermilion (100 ft below the surface): latitude +1" | +27.4903 | +91.698 | +5.8687 |
-| Lake Vermilion (100 ft below the surface): longitude +1" | -9.4011 | -31.359 | -2.0070 |
-| Lake Vermilion (100 ft below the surface): endpoint +1 m East | -0.4522 | -1.508 | -0.0965 |
-| Lake Vermilion (100 ft below the surface): endpoint +1 m North | +0.8900 | +2.969 | +0.1900 |
-| spherical Earth (R = 6378137 m) at the final endpoints | +809.4798 | +2,700.134 | +172.8086 |
+| Lake Vermilion (200 ft below the surface): height +1 m | +0.0583 | +0.194 | +0.0124 |
+| Lake Vermilion (200 ft below the surface): latitude +1" | +27.4903 | +91.698 | +5.8686 |
+| Lake Vermilion (200 ft below the surface): longitude +1" | -9.4011 | -31.359 | -2.0070 |
+| Lake Vermilion (200 ft below the surface): endpoint +1 m East | -0.4522 | -1.508 | -0.0965 |
+| Lake Vermilion (200 ft below the surface): endpoint +1 m North | +0.8900 | +2.969 | +0.1900 |
+| spherical Earth (R = 6378137 m) at the final endpoints | +809.4795 | +2,700.133 | +172.8085 |
 | GRS80 ellipsoid instead of WGS84 | -0.0000 | -0.000 | -0.0000 |
 
 
@@ -1610,8 +1610,8 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | source | ns | ticks | type | in RSS |
 |:---|---:|---:|:---|:---|
 | NuMI target (TDR 1998) upstream face: endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
-| Lake Vermilion (100 ft below the surface): height ±1 m (1σ) | 0.19 | 0.012 | systematic | yes |
-| Lake Vermilion (100 ft below the surface): endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
+| Lake Vermilion (200 ft below the surface): height ±1 m (1σ) | 0.19 | 0.012 | systematic | yes |
+| Lake Vermilion (200 ft below the surface): endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 1.16 | 0.075 | neglected | no |
@@ -1622,7 +1622,7 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | linear sum of combined items | 4.029 ticks = 63.0 ns |
 
 
-## Baseline: ND upstream face -> Lake Vermilion (-100 ft)
+## Baseline: ND upstream face -> Lake Vermilion (-200 ft)
 
 
 ### Source: NOvA ND upstream face centre (Fermilab alignment survey)
@@ -1645,22 +1645,22 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | notes | Definitive ND Location.  11.57 m left of the axis (the mast antenna fix gave 11.57 m), 3.6 m below it, 993.35 m from MCZERO (994.9 m from the target entrance). |
 
 
-### Target: Lake Vermilion (100 ft below the surface)
+### Target: Lake Vermilion (200 ft below the surface)
 
 | quantity | value |
 |:---|:---|
 | latitude | 47° 50' 49.4300" N  (47.847063889°) |
 | longitude | 92° 17' 46.3400" W  (-92.296205556°, east positive) |
-| height as given | 383.440 m (msl) |
+| height as given | 352.958 m (msl) |
 | geoid separation N | -30.892 m |
-| ellipsoidal height h | 352.548 m |
+| ellipsoidal height h | 322.066 m |
 | surveyed point -> endpoint (E, N, U) | +0.000, +0.000, +0.000 m |
-| ECEF of surveyed point | (-171824.466, -4285132.713, 4705742.418) m |
-| ECEF of endpoint | (-171824.466, -4285132.713, 4705742.418) m |
-| endpoint geodetic | 47.847063889°, -92.296205556°, h = 352.548 m |
+| ECEF of surveyed point | (-171823.647, -4285112.273, 4705719.820) m |
+| ECEF of endpoint | (-171823.647, -4285112.273, 4705719.820) m |
+| endpoint geodetic | 47.847063889°, -92.296205556°, h = 322.066 m |
 | uncertainties | height_m = 1, offset_m = 5 |
 | source | Coordinates supplied by A. Norman (2026-11-09); surface 1,358 ft (Lake Vermilion, MN DNR / Vermilion Dam); GEOID18 |
-| notes | Depth -100 ft taken as 100 ft below the lake surface; lake level varies 1,356-1,360 ft (+-0.6 m). |
+| notes | Depth -200 ft taken as 200 ft below the lake surface; lake level varies 1,356-1,360 ft (+-0.6 m). |
 
 
 ### Result
@@ -1669,12 +1669,12 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 |:---|:---|
 | Earth model | wgs84 |
 | offset normal | geodetic |
-| chord length L | 738,887.3531 m |
-| time of flight t = L/c | 2,464.662914 µs |
+| chord length L | 738,885.5760 m |
+| time of flight t = L/c | 2,464.656986 µs |
 | clock | 64.0000 MHz (15.6250 ns/tick, 4.6843 m/tick) |
-| ticks (exact) | 157,738.4265 |
-| ticks (round) | 157,738  (residual -6.66 ns) |
-| legacy units (500 ns) | 4,929.3258 |
+| ticks (exact) | 157,738.0471 |
+| ticks (round) | 157,738  (residual -0.74 ns) |
+| legacy units (500 ns) | 4,929.3140 |
 
 
 ### Correction ledger
@@ -1683,9 +1683,9 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 
 | step | applied | L (m) | ΔL (m) | Δt (ns) | Δticks | cum. Δticks |
 |:---|:---|---:|---:|---:|---:|---:|
-| reference model | spherical Earth, R = 6378137.000 m; heights as given; surveyed points, no offsets | 739,697.049 | +0.000 | +0.00 | +0.000 | +0.000 |
-| Earth model | WGS84 ellipsoid; heights as given; surveyed points, no offsets | 738,889.155 | -807.894 | -2,694.84 | -172.470 | +0.000 |
-| height datum | Lake Vermilion (100 ft below the surface): MSL altitude 383.440 m -> ellipsoidal 352.548 m (geoid separation -30.892 m) | 738,887.353 | -1.802 | -6.01 | -0.385 | -0.385 |
+| reference model | spherical Earth, R = 6378137.000 m; heights as given; surveyed points, no offsets | 739,695.270 | +0.000 | +0.00 | +0.000 | +0.000 |
+| Earth model | WGS84 ellipsoid; heights as given; surveyed points, no offsets | 738,887.377 | -807.893 | -2,694.84 | -172.470 | +0.000 |
+| height datum | Lake Vermilion (200 ft below the surface): MSL altitude 352.958 m -> ellipsoidal 322.066 m (geoid separation -30.892 m) | 738,885.576 | -1.801 | -6.01 | -0.384 | -0.384 |
 
 
 ### Timing shifts and combined offset
@@ -1696,11 +1696,11 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 
 | quantity | value |
 |:---|:---|
-| time of flight | 2,464.662914 µs = 157,738.426 ticks |
+| time of flight | 2,464.656986 µs = 157,738.047 ticks |
 | sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
 | Sagnac included | no |
-| total offset | 4,025.918879 µs = 257,658.808 ticks |
-| total, integer (round) | 257,659 ticks (residual +3.00 ns) |
+| total offset | 4,025.912951 µs = 257,658.429 ticks |
+| total, integer (round) | 257,658 ticks (residual -6.70 ns) |
 
 
 ### Trigger window
@@ -1708,8 +1708,8 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | quantity | value |
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
-| relative to flight time only | [156,458.43, 159,658.43) ticks |
-| relative to flight time + shifts | [256,378.81, 259,578.81) ticks |
+| relative to flight time only | [156,458.05, 159,658.05) ticks |
+| relative to flight time + shifts | [256,378.43, 259,578.43) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -1719,18 +1719,18 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | quantity | value |
 |:---|:---|
 | geocentric central angle | 6.65205° |
-| surface arc at mean radius | 739,299.9 m |
-| arc − chord | 412.50 m (88.06 ticks) |
+| surface arc at mean radius | 739,298.0 m |
+| arc − chord | 412.42 m (88.04 ticks) |
 | sagitta | 10,726.1 m |
-| deepest point of chord | h = -10,495.7 m at 50 % of the path |
+| deepest point of chord | h = -10,510.8 m at 50 % of the path |
 | azimuth at source (from North) | 335.91132° |
-| elevation at source | -3.30491° (negative = dips below horizontal) |
+| elevation at source | -3.30727° (negative = dips below horizontal) |
 | back azimuth at target | 153.06801° |
-| elevation at target | 3.34337° (positive = arrives rising) |
-| target in source ENU frame | E -301,075.3, N 673,419.4, U -42,596.6 m |
-| opening angle chord vs beam axis (NuMI beam axis (target -> MINOS FD)) | 3.1634 mrad = 0.181249° (right -3.1289, up +0.4661 mrad) |
+| elevation at target | 3.34101° (positive = arrives rising) |
+| target in source ENU frame | E -301,073.9, N 673,416.2, U -42,626.8 m |
+| opening angle chord vs beam axis (NuMI beam axis (target -> MINOS FD)) | 3.1576 mrad = 0.180916° (right -3.1289, up +0.4249 mrad) |
 | source off-axis at the axis origin | 12.1935 mrad; 994.350 m along, 12.125 m transverse (right -11.565, up -3.643) |
-| target off-axis at the axis origin | 3.1739 mrad; 739,878.006 m along, 2,348.293 m transverse (right -2,323.438, up +340.763) |
+| target off-axis at the axis origin | 3.1682 mrad; 739,876.243 m along, 2,344.064 m transverse (right -2,323.431, up +310.332) |
 
 
 ### Effects outside the geometric flight time
@@ -1749,16 +1749,16 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | variation | ΔL (m) | Δt (ns) | Δticks |
 |:---|---:|---:|---:|
 | NOvA ND upstream face centre (Fermilab alignment survey): height +1 m | +0.0577 | +0.192 | +0.0123 |
-| NOvA ND upstream face centre (Fermilab alignment survey): latitude +1" | -28.1195 | -93.797 | -6.0030 |
+| NOvA ND upstream face centre (Fermilab alignment survey): latitude +1" | -28.1194 | -93.796 | -6.0030 |
 | NOvA ND upstream face centre (Fermilab alignment survey): longitude +1" | +9.4014 | +31.360 | +2.0070 |
 | NOvA ND upstream face centre (Fermilab alignment survey): endpoint +1 m East | +0.4075 | +1.359 | +0.0870 |
 | NOvA ND upstream face centre (Fermilab alignment survey): endpoint +1 m North | -0.9114 | -3.040 | -0.1946 |
-| Lake Vermilion (100 ft below the surface): height +1 m | +0.0583 | +0.195 | +0.0125 |
-| Lake Vermilion (100 ft below the surface): latitude +1" | +27.4905 | +91.698 | +5.8687 |
-| Lake Vermilion (100 ft below the surface): longitude +1" | -9.4009 | -31.358 | -2.0069 |
-| Lake Vermilion (100 ft below the surface): endpoint +1 m East | -0.4522 | -1.508 | -0.0965 |
-| Lake Vermilion (100 ft below the surface): endpoint +1 m North | +0.8900 | +2.969 | +0.1900 |
-| spherical Earth (R = 6378137 m) at the final endpoints | +807.8935 | +2,694.842 | +172.4699 |
+| Lake Vermilion (200 ft below the surface): height +1 m | +0.0583 | +0.194 | +0.0124 |
+| Lake Vermilion (200 ft below the surface): latitude +1" | +27.4904 | +91.698 | +5.8687 |
+| Lake Vermilion (200 ft below the surface): longitude +1" | -9.4009 | -31.358 | -2.0069 |
+| Lake Vermilion (200 ft below the surface): endpoint +1 m East | -0.4522 | -1.508 | -0.0965 |
+| Lake Vermilion (200 ft below the surface): endpoint +1 m North | +0.8900 | +2.969 | +0.1900 |
+| spherical Earth (R = 6378137 m) at the final endpoints | +807.8931 | +2,694.841 | +172.4699 |
 | GRS80 ellipsoid instead of WGS84 | -0.0000 | -0.000 | -0.0000 |
 
 
@@ -1767,8 +1767,8 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | source | ns | ticks | type | in RSS |
 |:---|---:|---:|:---|:---|
 | NOvA ND upstream face centre (Fermilab alignment survey): endpoint offset ±1 m, worst case along the chord | 3.34 | 0.213 | systematic | yes |
-| Lake Vermilion (100 ft below the surface): height ±1 m (1σ) | 0.19 | 0.012 | systematic | yes |
-| Lake Vermilion (100 ft below the surface): endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
+| Lake Vermilion (200 ft below the surface): height ±1 m (1σ) | 0.19 | 0.012 | systematic | yes |
+| Lake Vermilion (200 ft below the surface): endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 1.16 | 0.074 | neglected | no |

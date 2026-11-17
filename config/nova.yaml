@@ -168,17 +168,17 @@ sites:
     source: "2014 note Table 2 / $GPGGA 2013-03-07 21:03:41 UTC"
     uncertainty: {offset_m: 2.0}
 
-  # ---- Lake sites (points 100 ft below the lake surface) -------------------------------
-  - name: "Lake Vermilion (100 ft below the surface)"
+  # ---- Lake sites (Vermilion 200 ft, Two Harbors 100 ft below the lake surface) ----------
+  - name: "Lake Vermilion (200 ft below the surface)"
     id: vermilion
     lat: "47 50 49.43 N"
     lon: "92 17 46.34 W"
-    # Lake surface 1,358 ft (413.92 m, NGVD29/MSL, Vermilion Dam normal pool) minus 100 ft = 1,258 ft.
-    height_m: 383.440
+    # Lake surface 1,358 ft (413.92 m, NGVD29/MSL, Vermilion Dam normal pool) minus 200 ft = 1,158 ft.
+    height_m: 352.958
     datum: msl
     geoid_separation_m: -30.892        # GEOID18 at this point (NGS geoid service, 2026-11-09)
     source: "Coordinates supplied by A. Norman (2026-11-09); surface 1,358 ft (Lake Vermilion, MN DNR / Vermilion Dam); GEOID18"
-    notes: "Depth -100 ft taken as 100 ft below the lake surface; lake level varies 1,356-1,360 ft (+-0.6 m)."
+    notes: "Depth -200 ft taken as 200 ft below the lake surface; lake level varies 1,356-1,360 ft (+-0.6 m)."
     uncertainty: {height_m: 1.0, offset_m: 5.0}
 
   - name: "Lake Superior, Two Harbors (100 ft below the surface)"
@@ -214,8 +214,8 @@ baselines:
   - {from: mczero, to: nd, label: "MCZERO -> ND upstream face (surveyed; stationing 993.350 m)"}
   - {from: nd-1015, to: fd, label: "ND at the quoted 1015 m -> FD (superseded ND placement)"}
   - {from: nd-under-mast, to: fd2, label: "ND under the mast -> FD from the Ant-2 fix (superseded 2014-note geometry)"}
-  - {from: target, to: vermilion, label: "NuMI target -> Lake Vermilion (-100 ft)"}
-  - {from: nd, to: vermilion, label: "ND upstream face -> Lake Vermilion (-100 ft)"}
+  - {from: target, to: vermilion, label: "NuMI target -> Lake Vermilion (-200 ft)"}
+  - {from: nd, to: vermilion, label: "ND upstream face -> Lake Vermilion (-200 ft)"}
   - {from: target, to: two-harbors, label: "NuMI target -> Lake Superior, Two Harbors (-100 ft)"}
   - {from: nd, to: two-harbors, label: "ND upstream face -> Lake Superior, Two Harbors (-100 ft)"}
   - {from: target, to: minos-fd, label: "NuMI target -> MINOS FD (validation of the target position)"}

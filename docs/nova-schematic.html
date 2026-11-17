@@ -173,10 +173,10 @@ code { font-family: var(--mono); font-size: .86em; background: color-mix(in srgb
   <circle cx="600" cy="233" r="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.6"/>
   <text class="small" x="596" y="222" text-anchor="end">Two Harbors, 100 ft down: 5.4 km above the axis line</text>
   <circle cx="712" cy="306" r="4" fill="var(--panel)" stroke="currentColor" stroke-width="1.6"/>
-  <text class="small" x="740" y="300">Lake Vermilion, 100 ft down</text>
-  <text class="small" x="740" y="314">0.34 km above the axis line</text>
+  <text class="small" x="740" y="300">Lake Vermilion, 200 ft down</text>
+  <text class="small" x="740" y="314">0.31 km above the axis line</text>
 </svg>
-<figcaption><b>Elevation.</b> The lake points sit just under the surface: Two Harbors 5.4 km and Lake Vermilion 0.34 km above the extended axis line. All three chords dip below the target's local horizontal: 3.550° to the Near Detector, 3.341° along the beam axis to Soudan, 3.635° to Ash River. The surveyed Near Detector face, 994 m along the beam, is 3.6 m below the axis and almost on the target → FD line; the Ash River face, on the surface 810 km away, is 4,163 m below the extended axis because the ground curves away by 7.29° of central angle. The ND → FD chord passes 12.7 km below the ellipsoid at its deepest.</figcaption>
+<figcaption><b>Elevation.</b> The lake points sit just under the surface: Two Harbors 5.4 km and Lake Vermilion 0.31 km above the extended axis line. All three chords dip below the target's local horizontal: 3.550° to the Near Detector, 3.341° along the beam axis to Soudan, 3.635° to Ash River. The surveyed Near Detector face, 994 m along the beam, is 3.6 m below the axis and almost on the target → FD line; the Ash River face, on the surface 810 km away, is 4,163 m below the extended axis because the ground curves away by 7.29° of central angle. The ND → FD chord passes 12.7 km below the ellipsoid at its deepest.</figcaption>
 </figure>
 
 <h2>Transverse view (looking downstream along the beam axis)</h2>
@@ -303,7 +303,7 @@ code { font-family: var(--mono); font-size: .86em; background: color-mix(in srgb
 </figure>
 
 <h2>Lake sites: Lake Vermilion and Lake Superior at Two Harbors</h2>
-<p>Two points 100 ft below the lake surfaces, carried through the same chain as the detectors. Lake Vermilion (47° 50′ 49.43″ N, 92° 17′ 46.34″ W) lies a few kilometres past Soudan; the Two Harbors point (46° 59′ 55.2″ N, 91° 38′ 16.65″ W) lies on the Lake Superior shore. Heights are the lake surfaces (1,358 ft and 601.1 ft) minus 100 ft, converted from mean sea level with the GEOID18 separations (−30.892 m, −29.103 m).</p>
+<p>Two points below the lake surfaces (Lake Vermilion 200 ft, Two Harbors 100 ft), carried through the same chain as the detectors. Lake Vermilion (47° 50′ 49.43″ N, 92° 17′ 46.34″ W) lies a few kilometres past Soudan; the Two Harbors point (46° 59′ 55.2″ N, 91° 38′ 16.65″ W) lies on the Lake Superior shore. Heights are the lake surfaces (1,358 ft and 601.1 ft) minus 200 ft and 100 ft, converted from mean sea level with the GEOID18 separations (−30.892 m, −29.103 m).</p>
 
 <h3>Lake sites, plan view (looking down, downstream to the right)</h3>
 <figure>
@@ -321,7 +321,7 @@ code { font-family: var(--mono); font-size: .86em; background: color-mix(in srgb
   <text class="small" x="112" y="162">of which −3.14 mrad in plan (left), +0.46 mrad vertical</text>
   <text class="mono" x="34" y="180">8.51 mrad</text><text class="small" x="112" y="180">to Two Harbors (dashed arc, elevation view)</text>
   <text class="small" x="112" y="194">of which +0.03 mrad in plan: on the axis line, +8.51 mrad vertical</text>
-  <text class="mono" x="34" y="212">9.44 mrad</text><text class="small" x="112" y="212">ND vs Lake Vermilion opening angle</text>
+  <text class="mono" x="34" y="212">9.42 mrad</text><text class="small" x="112" y="212">ND vs Lake Vermilion opening angle</text>
   <text class="mono" x="34" y="228">16.86 mrad</text><text class="small" x="112" y="228">ND vs Two Harbors opening angle</text>
   <!-- beam axis -->
   <line class="beam" x1="90" y1="300" x2="840" y2="300" stroke-width="2.5" marker-end="url(#arrbeamL1)"/>
@@ -355,13 +355,13 @@ code { font-family: var(--mono); font-size: .86em; background: color-mix(in srgb
 
 <h3>Lake sites, elevation view (side, downstream to the right)</h3>
 <figure>
-<svg viewBox="0 0 900 470" role="img" aria-label="Elevation view of the lake sites: both lie just under the ground surface above the extended beam axis, Two Harbors 5.4 km above the axis line at 633 km and Lake Vermilion 0.34 km above it at 740 km; the chords from the target dip 2.853 and 3.314 degrees against 3.341 degrees for the axis.">
+<svg viewBox="0 0 900 470" role="img" aria-label="Elevation view of the lake sites: both lie just under the ground surface above the extended beam axis, Two Harbors 5.4 km above the axis line at 633 km and Lake Vermilion 0.31 km above it at 740 km; the chords from the target dip 2.853 and 3.317 degrees against 3.341 degrees for the axis.">
   <defs>
     <marker id="arrbeamL2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--beam)"/></marker>
   </defs>
   <path d="M 30 126 C 260 128, 540 180, 700 300 C 760 345, 800 368, 850 390 L 850 470 L 30 470 Z" fill="var(--soil-fill)" stroke="none"/>
   <path d="M 30 126 C 260 128, 540 180, 700 300 C 760 345, 800 368, 850 390" fill="none" stroke="var(--soil)" stroke-width="2"/>
-  <text class="small" x="200" y="112">ground surface (Earth curvature exaggerated); the lake points are 100 ft below the water surface</text>
+  <text class="small" x="200" y="112">ground surface (Earth curvature exaggerated); the lake points are 200 ft (Vermilion) and 100 ft (Two Harbors) below the water surface</text>
   <line x1="90" y1="170" x2="420" y2="170" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
   <text class="small" x="190" y="164">local horizontal at the target</text>
   <line class="beam" x1="90" y1="170" x2="845" y2="355" stroke-width="2.5" marker-end="url(#arrbeamL2)"/>
@@ -374,9 +374,9 @@ code { font-family: var(--mono); font-size: .86em; background: color-mix(in srgb
   <!-- callout -->
   <text class="small" x="40" y="272" font-weight="600">dip below the local horizontal at the target</text>
   <text class="mono" x="40" y="290">2.853°</text><text class="small" x="96" y="290">to Two Harbors (dashed arc)</text>
-  <text class="mono" x="40" y="306">3.314°</text><text class="small" x="96" y="306">to Lake Vermilion (solid arc)</text>
+  <text class="mono" x="40" y="306">3.317°</text><text class="small" x="96" y="306">to Lake Vermilion (solid arc)</text>
   <text class="mono beamtext" x="40" y="322">3.341°</text><text class="small" x="96" y="322">beam axis (blue arc)</text>
-  <text class="small" x="40" y="346">Two Harbors chord arrives rising 2.846°; Lake Vermilion chord arrives rising 3.343°</text>
+  <text class="small" x="40" y="346">Two Harbors chord arrives rising 2.846°; Lake Vermilion chord arrives rising 3.341°</text>
   <text class="small" x="40" y="360">height-datum step (MSL → ellipsoid): −1.45 m (Two Harbors), −1.80 m (Vermilion) of chord</text>
   <!-- sites -->
   <circle cx="90" cy="170" r="6" fill="var(--beam)"/>
@@ -388,7 +388,7 @@ code { font-family: var(--mono); font-size: .86em; background: color-mix(in srgb
   <text class="small" x="572" y="200">633 km along, 5,389 m above the extended axis</text>
   <circle cx="715" cy="310" r="5" fill="var(--panel)" stroke="currentColor" stroke-width="1.8"/>
   <text x="880" y="274" text-anchor="end">Lake Vermilion</text>
-  <text class="small" x="880" y="288" text-anchor="end">740 km along, 341 m above the extended axis</text>
+  <text class="small" x="880" y="288" text-anchor="end">740 km along, 310 m above the extended axis</text>
   <rect x="687" y="313" width="26" height="26" fill="var(--panel)" stroke="var(--beam)" stroke-width="2"/>
   <text x="640" y="372" text-anchor="middle">MINOS FD</text>
   <text class="small" x="640" y="386" text-anchor="middle">705 m underground, on the axis</text>
@@ -396,12 +396,12 @@ code { font-family: var(--mono); font-size: .86em; background: color-mix(in srgb
   <text class="small fartext" x="880" y="420" text-anchor="end" opacity="0.8">NOvA FD, Ash River (reference)</text>
   <text class="small" x="880" y="434" text-anchor="end" opacity="0.8">4,163 m below the extended axis</text>
 </svg>
-<figcaption><b>Lake sites, elevation.</b> Not to scale. Because the ground curves away from the straight beam, the axis runs deepest near 400 km and climbs back toward the surface past Soudan; the Two Harbors point, 100 km short of Soudan, is therefore 5.4 km above the extended axis line, and Lake Vermilion, just past Soudan, 0.34 km above it. The chord to Two Harbors dips 2.853° at the target, the chord to Lake Vermilion 3.314°, against 3.341° for the axis.</figcaption>
+<figcaption><b>Lake sites, elevation.</b> Not to scale. Because the ground curves away from the straight beam, the axis runs deepest near 400 km and climbs back toward the surface past Soudan; the Two Harbors point, 100 km short of Soudan, is therefore 5.4 km above the extended axis line, and Lake Vermilion, just past Soudan, 0.31 km above it. The chord to Two Harbors dips 2.853° at the target, the chord to Lake Vermilion 3.317°, against 3.341° for the axis.</figcaption>
 </figure>
 
 <h3>Lake sites, transverse view (looking downstream along the beam axis)</h3>
 <figure>
-<svg viewBox="0 0 900 340" role="img" aria-label="Transverse view looking downstream: the Two Harbors point is directly above the beam axis, 5.4 km up and 19 m right; Lake Vermilion is 2.3 km left and 0.34 km up; the Ash River far detector, 11 km left and 4.2 km down, is shown for reference.">
+<svg viewBox="0 0 900 340" role="img" aria-label="Transverse view looking downstream: the Two Harbors point is directly above the beam axis, 5.4 km up and 19 m right; Lake Vermilion is 2.3 km left and 0.31 km up; the Ash River far detector, 11 km left and 4.2 km down, is shown for reference.">
   <defs>
     <marker id="arrL3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker>
   </defs>
@@ -419,12 +419,12 @@ code { font-family: var(--mono); font-size: .86em; background: color-mix(in srgb
   <text x="464" y="56">Lake Superior, Two Harbors</text>
   <text class="small mono" x="464" y="70">right +19.4 m, up +5,388.5 m</text>
   <text class="small" x="464" y="84">5,389 m off the axis at 633 km: 8.51 mrad, clock +0.2° (directly above the beam)</text>
-  <!-- Vermilion: left 2323, up 341 -> (387,163) -->
-  <line x1="450" y1="170" x2="392" y2="164" stroke="currentColor" stroke-width="1.4"/>
-  <circle cx="387" cy="163" r="5" fill="var(--panel)" stroke="currentColor" stroke-width="1.8"/>
+  <!-- Vermilion: left 2323, up 310 -> (387,164) -->
+  <line x1="450" y1="170" x2="392" y2="165" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="387" cy="164" r="5" fill="var(--panel)" stroke="currentColor" stroke-width="1.8"/>
   <text x="376" y="126" text-anchor="end">Lake Vermilion</text>
-  <text class="small mono" x="376" y="140" text-anchor="end">right −2,323.4 m, up +340.8 m</text>
-  <text class="small" x="376" y="154" text-anchor="end">2,348 m off the axis at 740 km: 3.17 mrad, clock −81.7°</text>
+  <text class="small mono" x="376" y="140" text-anchor="end">right −2,323.4 m, up +310.3 m</text>
+  <text class="small" x="376" y="154" text-anchor="end">2,344 m off the axis at 740 km: 3.17 mrad, clock −82.4°</text>
   <!-- FD reference: left 11037, down 4163 -> (150,255) -->
   <line class="far" x1="450" y1="170" x2="150" y2="255" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.6"/>
   <rect x="138" y="245" width="24" height="20" fill="var(--panel)" stroke="var(--far)" stroke-width="1.6" opacity="0.7"/>
@@ -433,12 +433,12 @@ code { font-family: var(--mono); font-size: .86em; background: color-mix(in srgb
   <!-- scale note -->
   <text class="small" x="880" y="320" text-anchor="end">transverse offsets drawn to a common scale (1 km ≈ 20 px)</text>
 </svg>
-<figcaption><b>Lake sites, transverse.</b> Seen along the beam, the Two Harbors point sits directly above the axis (clock angle +0.2°) at 5.4 km, Lake Vermilion to the left and slightly above (clock −81.7°) at 2.3 km, and the Ash River face to the lower left at 11.8 km. The offsets in this panel share one scale.</figcaption>
+<figcaption><b>Lake sites, transverse.</b> Seen along the beam, the Two Harbors point sits directly above the axis (clock angle +0.2°) at 5.4 km, Lake Vermilion to the left and slightly above (clock −82.4°) at 2.3 km, and the Ash River face to the lower left at 11.8 km. The offsets in this panel share one scale.</figcaption>
 </figure>
 
 <div class="tbl"><table>
-<tr><th>lake site (100 ft below the surface)</th><th class="n">L from target (m)</th><th class="n">ToF (µs)</th><th class="n">64 MHz ticks</th><th class="n">angle to beam axis (mrad)</th><th class="n">along (m)</th><th class="n">right (m)</th><th class="n">up (m)</th><th class="n">dip at target</th></tr>
-<tr><td>Lake Vermilion</td><td class="n">739 881.733</td><td class="n">2467.979809</td><td class="n">157 950.708</td><td class="n">3.174</td><td class="n">739 878.0</td><td class="n">−2 323.4</td><td class="n">+340.8</td><td class="n">3.314°</td></tr>
+<tr><th>lake site (Vermilion 200 ft, Two Harbors 100 ft below the surface)</th><th class="n">L from target (m)</th><th class="n">ToF (µs)</th><th class="n">64 MHz ticks</th><th class="n">angle to beam axis (mrad)</th><th class="n">along (m)</th><th class="n">right (m)</th><th class="n">up (m)</th><th class="n">dip at target</th></tr>
+<tr><td>Lake Vermilion</td><td class="n">739 879.956</td><td class="n">2467.973881</td><td class="n">157 950.328</td><td class="n">3.168</td><td class="n">739 876.2</td><td class="n">−2 323.4</td><td class="n">+310.3</td><td class="n">3.317°</td></tr>
 <tr><td>Lake Superior, Two Harbors</td><td class="n">633 442.910</td><td class="n">2112.938110</td><td class="n">135 228.039</td><td class="n">8.507</td><td class="n">633 420.0</td><td class="n">+19.4</td><td class="n">+5 388.5</td><td class="n">2.853°</td></tr>
 </table></div>
 
@@ -450,7 +450,7 @@ code { font-family: var(--mono); font-size: .86em; background: color-mix(in srgb
 <tr><td>NOvA ND → NOvA FD (both surveyed)</td><td class="n">809 514.750</td><td class="n">2700.250552</td><td class="n">172 816.035</td><td class="n">14.558</td><td class="n">3.626°</td></tr>
 <tr><td>ND at the quoted 1015 m → FD (superseded placement)</td><td class="n">809 494.148</td><td class="n">2700.181830</td><td class="n">172 811.637</td><td class="n">14.562</td><td class="n">3.626°</td></tr>
 <tr><td>ND under the mast → FD from the Ant-2 fix (superseded 2014-note geometry)</td><td class="n">809 616.263</td><td class="n">2700.589164</td><td class="n">172 837.706</td><td class="n">14.581</td><td class="n">3.628°</td></tr>
-<tr><td>NuMI target → Lake Vermilion (100 ft down)</td><td class="n">739 881.733</td><td class="n">2467.979809</td><td class="n">157 950.708</td><td class="n">3.174</td><td class="n">3.314°</td></tr>
+<tr><td>NuMI target → Lake Vermilion (200 ft down)</td><td class="n">739 879.956</td><td class="n">2467.973881</td><td class="n">157 950.328</td><td class="n">3.168</td><td class="n">3.317°</td></tr>
 <tr><td>NuMI target → Lake Superior, Two Harbors (100 ft down)</td><td class="n">633 442.910</td><td class="n">2112.938110</td><td class="n">135 228.039</td><td class="n">8.507</td><td class="n">2.853°</td></tr>
 <tr><td>NuMI target → MINOS FD (beam axis)</td><td class="n">735 344.614</td><td class="n">2452.845607</td><td class="n">156 982.119</td><td class="n">0.000</td><td class="n">3.341°</td></tr>
 <tr><td>NuMI target → decay-pipe end (TDR design axis)</td><td class="n">724.184</td><td class="n">2.415619</td><td class="n">154.600</td><td class="n">0.020</td><td class="n">3.339°</td></tr>
@@ -473,7 +473,7 @@ code { font-family: var(--mono); font-size: .86em; background: color-mix(in srgb
 <tr><td>NOvA FD upstream face (surveyed)</td><td class="n">14.555</td><td class="n">810 423.324</td><td class="n">11 796.315</td><td class="n">−11 037.456</td><td class="n">−4 162.644</td><td class="n">−110.7°</td></tr>
 <tr><td>FD from the Ant-2 fix − 19.8 m (superseded)</td><td class="n">14.575</td><td class="n">810 478.514</td><td class="n">11 813.783</td><td class="n">−11 051.360</td><td class="n">−4 175.273</td><td class="n">−110.7°</td></tr>
 <tr><td>MINOS FD midpoint</td><td class="n">0.000</td><td class="n">735 344.614</td><td class="n">0.000</td><td class="n">0</td><td class="n">0</td><td class="n">—</td></tr>
-<tr><td>Lake Vermilion, 100 ft down</td><td class="n">3.174</td><td class="n">739 878.0</td><td class="n">2 348.3</td><td class="n">−2 323.4</td><td class="n">+340.8</td><td class="n">−81.7°</td></tr>
+<tr><td>Lake Vermilion, 200 ft down</td><td class="n">3.168</td><td class="n">739 876.2</td><td class="n">2 344.1</td><td class="n">−2 323.4</td><td class="n">+310.3</td><td class="n">−82.4°</td></tr>
 <tr><td>Lake Superior, Two Harbors, 100 ft down</td><td class="n">8.507</td><td class="n">633 420.0</td><td class="n">5 388.5</td><td class="n">+19.4</td><td class="n">+5 388.5</td><td class="n">+0.2°</td></tr>
 </table></div>
 <div class="tbl"><table>

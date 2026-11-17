@@ -22,7 +22,7 @@ $ gps-tof -c config/nova.yaml -f md -o reports/nova.md
 | NuMI target → ND upstream face (surveyed) | 994.424    | 3.317043     | 212.291      |                     |
 | ND at the quoted 1015 m → FD (superseded placement) | 809 494.148 | 2700.181830 | 172 811.637 | 272 732.019 (272 732) |
 | ND under the mast → FD from the Ant-2 fix (superseded 2014-note geometry) | 809 616.263 | 2700.589164 | 172 837.706 | 272 758.088 (272 758) |
-| NuMI target → Lake Vermilion (100 ft below the surface) | 739 881.733 | 2467.979809 | 157 950.708 | 257 871.090 (257 871) |
+| NuMI target → Lake Vermilion (200 ft below the surface) | 739 879.956 | 2467.973881 | 157 950.328 | 257 870.710 (257 871) |
 | NuMI target → Lake Superior, Two Harbors (100 ft below the surface) | 633 442.910 | 2112.938110 | 135 228.039 | 235 148.421 (235 148) |
 | 2013 notebook (FNAL −300 m, no FD offset) | 809 606.162 | 2700.555470  | 172 835.550  | 272 755.932 (272 756) |
 
@@ -128,7 +128,7 @@ off-axis position of both endpoints; each opening angle gets the angle of both c
 | Ash River Ant-2 fix − 19.8 m (superseded) | 14.575 | 810 478.5 | 11 813.8 | −11 051.4 | −4 175.3 |
 | ND at the quoted 1015 m (superseded) | 12.466 | 1 015.0 | 12.653 | −11.570 | +5.123 |
 | TDR decay-pipe end | 0.020 | 724.2 | 0.014 | | |
-| Lake Vermilion, 100 ft down (datum MSL + GEOID18) | 3.174 | 739 878.0 | 2 348.3 | −2 323.4 | +340.8 |
+| Lake Vermilion, 200 ft down (datum MSL + GEOID18) | 3.168 | 739 876.2 | 2 344.1 | −2 323.4 | +310.3 |
 | Lake Superior at Two Harbors, 100 ft down | 8.507 | 633 420.0 | 5 388.5 | +19.4 | +5 388.5 |
 
 The chord ND → FD makes 14.56 mrad with the axis.  The Two Harbors point lies in the vertical plane

@@ -127,7 +127,7 @@ def main() -> int:
                          ("NuMI target -> FD upstream face (surveyed)", "target $\\rightarrow$ FD"),
                          ("NuMI target -> ND upstream face (surveyed)", "target $\\rightarrow$ ND"),
                          ("NuMI target -> MINOS FD (validation of the target position)", "target $\\rightarrow$ MINOS FD"),
-                         ("NuMI target -> Lake Vermilion (-100 ft)", "target $\\rightarrow$ Lake Vermilion"),
+                         ("NuMI target -> Lake Vermilion (-200 ft)", "target $\\rightarrow$ Lake Vermilion"),
                          ("NuMI target -> Lake Superior, Two Harbors (-100 ft)", "target $\\rightarrow$ Two Harbors")):
         rows.append(short + " & " + " & ".join(geom(label)) + r" \\")
     W["geometry"] = "\n".join(rows)
@@ -173,7 +173,7 @@ def main() -> int:
     rows = []
     for lab in ("ND upstream face -> FD upstream face (both surveyed)", "NuMI target -> FD upstream face (surveyed)", "NuMI target -> ND upstream face (surveyed)",
                 "MCZERO -> FD upstream face (surveyed; stationing 810,422.324 m)", "MCZERO -> ND upstream face (surveyed; stationing 993.350 m)",
-                "NuMI target -> Lake Vermilion (-100 ft)", "ND upstream face -> Lake Vermilion (-100 ft)",
+                "NuMI target -> Lake Vermilion (-200 ft)", "ND upstream face -> Lake Vermilion (-200 ft)",
                 "NuMI target -> Lake Superior, Two Harbors (-100 ft)", "ND upstream face -> Lake Superior, Two Harbors (-100 ft)"):
         x = bl[lab]; rr2, tt2 = x["result"], x["total"]
         rows.append(r"%s & %s & %s & %s & %s & %s & %s & %s \\" % (esc(lab), n(rr2["L_m"], 3), n(rr2["t_us"], 6), n(rr2["ticks"], 3), n(rr2["ticks_int"]),
@@ -245,12 +245,12 @@ def main() -> int:
     W["history"] = "\n".join(rows)
 
     rows = []
-    for lab in ("NuMI target -> Lake Vermilion (-100 ft)", "NuMI target -> Lake Superior, Two Harbors (-100 ft)"):
+    for lab in ("NuMI target -> Lake Vermilion (-200 ft)", "NuMI target -> Lake Superior, Two Harbors (-100 ft)"):
         for l in bl[lab]["ledger"]:
             rows.append(r"%s & %s & %s & %s & %s & %s \\" % (esc(lab.split(" -> ")[1]), esc(l["step"]), n(l["L_m"], 3), sn(l["dL_m"], 3), sn(l["dt_ns"], 2), sn(l["dticks"], 3)))
     W["ledger_lakes"] = "\n".join(rows)
     rows = []
-    for sid, lab, labnd in (("vermilion", "NuMI target -> Lake Vermilion (-100 ft)", "ND upstream face -> Lake Vermilion (-100 ft)"),
+    for sid, lab, labnd in (("vermilion", "NuMI target -> Lake Vermilion (-200 ft)", "ND upstream face -> Lake Vermilion (-200 ft)"),
                             ("two-harbors", "NuMI target -> Lake Superior, Two Harbors (-100 ft)", "ND upstream face -> Lake Superior, Two Harbors (-100 ft)")):
         s = sites[sid]; va = s["vs_axis"]; b1 = bl[lab]; b2 = bl[labnd]
         rows.append(r"%s & %s & %s & %s & %s & %s & %s & %s & %s & %s \\" % (

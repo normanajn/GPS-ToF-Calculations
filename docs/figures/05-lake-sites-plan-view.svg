@@ -24,7 +24,7 @@
   <text class="small" x="112" y="162">of which −3.14 mrad in plan (left), +0.46 mrad vertical</text>
   <text class="mono" x="34" y="180">8.51 mrad</text><text class="small" x="112" y="180">to Two Harbors (dashed arc, elevation view)</text>
   <text class="small" x="112" y="194">of which +0.03 mrad in plan: on the axis line, +8.51 mrad vertical</text>
-  <text class="mono" x="34" y="212">9.44 mrad</text><text class="small" x="112" y="212">ND vs Lake Vermilion opening angle</text>
+  <text class="mono" x="34" y="212">9.42 mrad</text><text class="small" x="112" y="212">ND vs Lake Vermilion opening angle</text>
   <text class="mono" x="34" y="228">16.86 mrad</text><text class="small" x="112" y="228">ND vs Two Harbors opening angle</text>
   <!-- beam axis -->
   <line class="beam" x1="90" y1="300" x2="840" y2="300" stroke-width="2.5" marker-end="url(#arrbeamL1)"/>

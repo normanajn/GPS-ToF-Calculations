@@ -21,8 +21,8 @@ def test_lake_sites_inputs(nova):
     v, t = nova.site("vermilion"), nova.site("two-harbors")
     assert v.lat == pytest.approx(parse_angle("47 50 49.43 N")) and v.lon == pytest.approx(parse_angle("92 17 46.34 W"))
     assert t.lat == pytest.approx(parse_angle("46 59 55.2 N")) and t.lon == pytest.approx(parse_angle("91 38 16.65 W"))
-    # 100 ft below the lake surfaces: 1358 ft and 601.1 ft
-    assert v.height_m == pytest.approx((1358 - 100) * FT, abs=0.01)
+    # Vermilion 200 ft below its 1358 ft surface; Two Harbors 100 ft below its 601.1 ft chart datum
+    assert v.height_m == pytest.approx((1358 - 200) * FT, abs=0.01)
     assert t.height_m == pytest.approx((601.1 - 100) * FT, abs=0.01)
     assert v.datum == "msl" and t.datum == "msl"
     assert v.h_ellipsoidal == pytest.approx(v.height_m - 30.892) and t.h_ellipsoidal == pytest.approx(t.height_m - 29.103)
@@ -43,9 +43,9 @@ def test_lake_geometry_is_sensible(nova):
     by = {s["id"]: s["vs_axis"] for s in r["sites"]}
     # Lake Vermilion is a few km past Soudan, 2.3 km left of the axis; Two Harbors lies almost exactly in the
     # vertical plane of the axis (19 m right), 5.4 km above the extended axis line, 633 km along
-    assert by["vermilion"]["along_axis_m"] == pytest.approx(739878, abs=5)
+    assert by["vermilion"]["along_axis_m"] == pytest.approx(739876, abs=5)
     assert by["vermilion"]["transverse_right_m"] == pytest.approx(-2323, abs=5)
-    assert by["vermilion"]["off_axis_mrad"] == pytest.approx(3.174, abs=0.01)
+    assert by["vermilion"]["off_axis_mrad"] == pytest.approx(3.168, abs=0.01)
     assert abs(by["two-harbors"]["transverse_right_m"]) < 50
     assert by["two-harbors"]["transverse_up_m"] == pytest.approx(5388, abs=5)
     assert by["two-harbors"]["off_axis_mrad"] == pytest.approx(8.507, abs=0.01)
