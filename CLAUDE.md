@@ -36,7 +36,8 @@ python3 scripts/make_note_tables.py && make -C docs/note    # technical note doc
   between two chords, with components and off-axis angles), `axis_frame` / `point_vs_axis` /
   `direction_vs_axis` (global beam axis: every site, baseline and opening angle is reported
   against it), `compute_face` (edge points of a detector face, their angles to the axis and
-  left/centre/right opening angles), `compute_all` (plain dicts).
+  left/centre/right opening angles), `compute_timeline` (GPS-referenced
+  beam crossing time of every site from a `timing_anchor`), `compute_all` (plain dicts).
 - `report.py` renders dicts to text/Markdown/JSON.  `config.py` merges YAML < .env < env < CLI.
   `cli.py` has `main`, `main_nmea`, `main_fscs`.
 - Single-threaded, stdlib + PyYAML.  All distances in metres, angles in radians internally,
@@ -54,7 +55,8 @@ sites:
 beam_axis: {from: target, to: minos-fd}      # target -> MINOS FD is the NuMI beam axis
 baselines: [{from: target, to: nd}]
 opening_angles: [{vertex: target, a: nd, b: fd2, axis_to: decay-end}]
-timing_shifts: [{name: MI shift, turns: 141, buckets_per_turn: 588, rf_hz: 53.1034e+6}]
+timing_shifts: [{name: MI shift, turns: 141, buckets_per_turn: 588, rf_hz: 53.1034e+6}, {name: measured, seconds: 218.0e-6}]
+timing_anchor: {site: nd, origin: target}    # beam at ND = sum of shifts after GPS; target = that - ToF(target->nd)
 ```
 
 ## Documents
@@ -62,6 +64,6 @@ timing_shifts: [{name: MI shift, turns: 141, buckets_per_turn: 588, rf_hz: 53.10
 - `docs/external/`, `docs/reference/`: local copies of every cited document with README index and SHA256SUMS.
 
 ## Testing
-`pytest -q` (64 tests): notebook/2014-note reproduction to 1e-9, EPSG 9809 worked example,
+`pytest -q` (68 tests): notebook/2014-note reproduction to 1e-9, EPSG 9809 worked example,
 Beams-doc-1148 control points, NuMI target cross-checks (MINOS FD distance, beam azimuth,
 off-axis angle), config precedence, CLI smoke tests.  `ctest --test-dir build` after `cmake -S . -B build`.

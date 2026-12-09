@@ -23,7 +23,7 @@ def esc(s: str) -> str:
     s = str(s)
     for a, b in (("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#"), ("$", r"\$"),
                  ("->", r"$\rightarrow$"), ("→", r"$\rightarrow$"), ("°", r"\textdegree{}"), ("′", "'"), ("″", "''"),
-                 ("µ", r"\textmu{}"), ("×", r"$\times$"), ("−", "--"), ("±", r"$\pm$"), ("Δ", r"$\Delta$"), ("≈", r"$\approx$")):
+                 ("µ", r"\textmu{}"), ("×", r"$\times$"), ("−", "--"), ("±", r"$\pm$"), ("Δ", r"$\Delta$"), ("≈", r"$\approx$"), ("σ", r"$\sigma$")):
         s = s.replace(a, b)
     return s
 
@@ -182,7 +182,16 @@ def main() -> int:
     sh = b["timing_shifts"][0]
     W["mishift"] = r"%s & %s & %s & %s & %s & %s & %s" % (n(sh["turns"], 0), n(sh["buckets_per_turn"], 0), n(sh["rf_hz"] / 1e6, 4), n(sh["t_rev_us"], 6), n(sh["ticks_per_turn"], 3), n(sh["us"], 6), n(sh["ticks"], 3))
     W["mishift_khz"] = n(sh["ticks_per_khz_rf"], 3)
-    W["total"] = r"%s & %s & %s & %s & %s" % (n(rr["ticks"], 3), n(tt["shift_ticks"], 3), n(tt["ticks"], 3), n(tt["ticks_int"]), sn(tt["rounding_residual_ns"], 2))
+    n_meas = sum(x["ticks"] for x in b["timing_shifts"][1:])
+    W["total"] = r"%s & %s & %s & %s & %s & %s" % (n(rr["ticks"], 3), n(sh["ticks"], 3), n(n_meas, 3), n(tt["ticks"], 3), n(tt["ticks_int"]), sn(tt["rounding_residual_ns"], 2))
+    g = r.get("gps_timeline")
+    if g:
+        W["gps_anchor"] = r"%s & %s & %s & %s & %s & %s" % (n(g["shifts"][0]["us"], 6), n(sum(x["us"] for x in g["shifts"][1:]), 3), n(g["t_anchor_us"], 6),
+                                                           n(g["L_origin_anchor_m"], 3), n(g["tof_origin_anchor_us"], 6), n(g["t_origin_us"], 6))
+        keep = ("target", "mczero", "decay-end", "nd", "fd", "minos-fd", "vermilion", "two-harbors")
+        W["gps_timeline"] = "\n".join(r"%s & %s & %s & %s & %s & %s \\" % (esc(x["name"]), n(x["L_from_origin_m"], 3), n(x["t_us"], 6), n(x["ticks"], 3),
+                                       n(x["ticks_int"]), sn(x["dt_vs_anchor_us"], 6)) for x in g["sites"] if x["id"] in keep)
+
     W["window"] = r"%s & %s & %s & %s & %s & %d--%d" % (n(w["tof_lo_ticks"], 2), n(w["tof_hi_ticks"], 2), n(w["total_lo_ticks"], 2), n(w["total_hi_ticks"], 2), n(w["microslice_ticks"], 0), w["microslices_min"], w["microslices_max"])
     e = b["effects"]
     rows = [r"Sagnac (Earth rotation, ECEF frame) & %s & %s & reported, not applied \\" % (sn(e["sagnac_ns"], 3), sn(e["sagnac_ticks"], 4)),
@@ -258,6 +267,12 @@ def main() -> int:
             n(b2["result"]["L_m"], 3), n(b2["result"]["ticks"], 3), n(va["off_axis_mrad"], 4), n(va["along_axis_m"], 1), sn(va["transverse_right_m"], 1), sn(va["transverse_up_m"], 1)))
     W["lakes"] = "\n".join(rows)
     W["meta"] = r"\newcommand{\gpstofversion}{%s}\newcommand{\reportgenerated}{%s}" % (r["gps_tof_version"], r["generated"][:10])
+    if g:   # plain numbers, for use inside \SI{} and \num{}
+        W["meta"] += r"\newcommand{\gpstargetus}{%.6f}\newcommand{\gpstargetticks}{%.3f}\newcommand{\gpsanchorus}{%.6f}" % (
+            g["t_origin_us"], g["t_origin_ticks"], g["t_anchor_us"])
+        if g.get("uncertainty_us") is not None:
+            W["meta"] += r"\newcommand{\gpsanchorsigmans}{%.1f}\newcommand{\gpsanchorsigmaticks}{%.2f}" % (
+                g["uncertainty_us"] * 1e3, g["uncertainty_ticks"])
     # A table body read with \input must carry its own \bottomrule: LaTeX's end-of-file handling
     # after the final \\ breaks the \noalign scan if the rule follows in the including file.
     for k, v in W.items():

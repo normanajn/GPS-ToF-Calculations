@@ -201,6 +201,7 @@ class TimingShift:
     buckets_per_turn: Optional[float] = None
     rf_hz: Optional[float] = None
     rf_uncertainty_hz: Optional[float] = None
+    uncertainty_s: Optional[float] = None     # 1σ on the shift itself (e.g. a measured offset)
     notes: str = ""
 
     @property
@@ -218,6 +219,13 @@ class TimingShift:
         raise ValueError("timing shift %s: give seconds or turns+buckets_per_turn+rf_hz" % self.name)
 
     @property
+    def sigma_s(self) -> float:
+        """1σ of the shift: its own uncertainty and the RF-frequency term, in quadrature."""
+        rf = abs(self.rf_sensitivity_s_per_hz) * self.rf_uncertainty_hz \
+            if (self.rf_uncertainty_hz and self.rf_sensitivity_s_per_hz is not None) else 0.0
+        return math.hypot(self.uncertainty_s or 0.0, rf)
+
+    @property
     def rf_sensitivity_s_per_hz(self) -> Optional[float]:
         """d(shift)/d(f_RF) = -shift / f_RF"""
         if self.turns is not None and self.rf_hz:
@@ -227,10 +235,45 @@ class TimingShift:
     @classmethod
     def from_dict(cls, d: Dict[str, Any]) -> "TimingShift":
         d = dict(d)
+        if d.get("uncertainty_us") is not None:
+            if d.get("uncertainty_s") is not None:
+                raise ValueError("timing shift %s: give uncertainty_us or uncertainty_s, not both" % d.get("name"))
+            d["uncertainty_s"] = float(d.pop("uncertainty_us")) * 1e-6
+        d.pop("uncertainty_us", None)
+        if d.get("uncertainty_s") is not None:
+            d["uncertainty_s"] = float(d["uncertainty_s"])
         for k in ("seconds", "turns", "buckets_per_turn", "rf_hz", "rf_uncertainty_hz"):
             if d.get(k) is not None:
                 d[k] = float(d[k])
         return cls(**d)
+
+
+@dataclass
+class TimingAnchor:
+    """A measured epoch that ties the beam to the GPS timestamp: the beam
+    crosses site ``site`` at ``seconds`` after the GPS timestamp (default: the
+    sum of all ``timing_shifts``).  Every other site's crossing time follows by
+    propagating at c along the straight chord from ``origin`` (the beam source,
+    e.g. the NuMI target): t(x) = t_anchor + [L(origin->x) - L(origin->site)]/c."""
+    site: str
+    origin: str
+    seconds: Optional[float] = None
+    uncertainty_s: Optional[float] = None
+    name: str = ""
+    notes: str = ""
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "TimingAnchor":
+        d = dict(d)
+        us = d.pop("us", None)
+        sec = d.pop("seconds", None)
+        if us is not None and sec is not None:
+            raise ValueError("timing_anchor: give us or seconds, not both")
+        unc_us = d.pop("uncertainty_us", None)
+        return cls(site=str(d["site"]), origin=str(d.get("origin", d.get("from"))),
+                   seconds=float(us) * 1e-6 if us is not None else (float(sec) if sec is not None else None),
+                   uncertainty_s=float(unc_us) * 1e-6 if unc_us is not None else None,
+                   name=str(d.get("name", "")), notes=str(d.get("notes", "")))
 
 
 @dataclass
@@ -311,6 +354,7 @@ class Problem:
     timing_shifts: List[TimingShift] = field(default_factory=list)
     opening_angles: List[OpeningAngle] = field(default_factory=list)
     beam_axis: Optional[BeamAxis] = None
+    timing_anchor: Optional[TimingAnchor] = None
 
     def site(self, key: str) -> Site:
         for s in self.sites:
@@ -421,8 +465,11 @@ class Problem:
         angles = [OpeningAngle.from_dict(x) for x in d.pop("opening_angles", []) or []]
         ax = d.pop("beam_axis", None)
         axis = BeamAxis.from_dict(ax) if ax else None
+        ta = d.pop("timing_anchor", None)
+        anchor = TimingAnchor.from_dict(ta) if ta else None
         settings = Settings.from_dict(d)
-        p = cls(settings=settings, sites=sites, baselines=bl, timing_shifts=shifts, opening_angles=angles, beam_axis=axis)
+        p = cls(settings=settings, sites=sites, baselines=bl, timing_shifts=shifts, opening_angles=angles, beam_axis=axis,
+                timing_anchor=anchor)
         if axis:
             p.site(axis.origin); p.site(axis.through)
             if p.site(axis.origin) is p.site(axis.through):
@@ -433,6 +480,10 @@ class Problem:
             p.site(b.source); p.site(b.target)
             if b.axis_to:
                 p.site(b.axis_to)
+        if anchor:
+            p.site(anchor.site); p.site(anchor.origin)
+            if anchor.seconds is None and not shifts:
+                raise ValueError("timing_anchor: give us/seconds or define timing_shifts")
         for oa in p.opening_angles:
             p.site(oa.vertex); p.site(oa.a); p.site(oa.b)
             if oa.axis_to:

@@ -1,6 +1,6 @@
 # NOvA NuMI -> Ash River timing offsets: time-of-flight report
 
-Generated 2026-11-17T13:22:59-06:00 by gps-tof 0.8.0.
+Generated 2026-12-08T19:06:43-06:00 by gps-tof 0.9.0.
 
 
 ## Settings
@@ -87,19 +87,56 @@ Every site endpoint relative to the axis: the off-axis angle is measured at the 
 
 | baseline | L (m) | ToF (µs) | ticks | total ticks | total int | chord vs axis (mrad) |
 |:---|---:|---:|---:|---:|---:|---:|
-| ND upstream face -> FD upstream face (both surveyed) | 809,514.750 | 2,700.250552 | 172,816.035 | 272,736.417 | 272,736 | 14.5576 |
-| NuMI target -> FD upstream face (surveyed) | 810,509.171 | 2,703.567584 | 173,028.325 | 272,948.707 | 272,949 | 14.5547 |
-| NuMI target -> ND upstream face (surveyed) | 994.424 | 3.317043 | 212.291 | 100,132.672 | 100,133 | 12.1935 |
-| MCZERO -> FD upstream face (surveyed; stationing 810,422.324 m) | 810,508.171 | 2,703.564248 | 173,028.112 | 272,948.494 | 272,948 | 14.5547 |
-| MCZERO -> ND upstream face (surveyed; stationing 993.350 m) | 993.424 | 3.313707 | 212.077 | 100,132.459 | 100,132 | 12.2059 |
-| ND at the quoted 1015 m -> FD (superseded ND placement) | 809,494.148 | 2,700.181830 | 172,811.637 | 272,732.019 | 272,732 | 14.5618 |
-| ND under the mast -> FD from the Ant-2 fix (superseded 2014-note geometry) | 809,616.263 | 2,700.589164 | 172,837.706 | 272,758.088 | 272,758 | 14.5812 |
-| NuMI target -> Lake Vermilion (-200 ft) | 739,879.956 | 2,467.973881 | 157,950.328 | 257,870.710 | 257,871 | 3.1682 |
-| ND upstream face -> Lake Vermilion (-200 ft) | 738,885.576 | 2,464.656986 | 157,738.047 | 257,658.429 | 257,658 | 3.1576 |
-| NuMI target -> Lake Superior, Two Harbors (-100 ft) | 633,442.910 | 2,112.938110 | 135,228.039 | 235,148.421 | 235,148 | 8.5068 |
-| ND upstream face -> Lake Superior, Two Harbors (-100 ft) | 632,448.627 | 2,109.621539 | 135,015.779 | 234,936.160 | 234,936 | 8.5261 |
-| NuMI target -> MINOS FD (validation of the target position) | 735,344.614 | 2,452.845607 | 156,982.119 | 256,902.501 | 256,903 | 0.0000 |
-| NuMI target -> decay-pipe end (TDR design axis) | 724.184 | 2.415619 | 154.600 | 100,074.981 | 100,075 | 0.0197 |
+| ND upstream face -> FD upstream face (both surveyed) | 809,514.750 | 2,700.250552 | 172,816.035 | 286,688.417 | 286,688 | 14.5576 |
+| NuMI target -> FD upstream face (surveyed) | 810,509.171 | 2,703.567584 | 173,028.325 | 286,900.707 | 286,901 | 14.5547 |
+| NuMI target -> ND upstream face (surveyed) | 994.424 | 3.317043 | 212.291 | 114,084.672 | 114,085 | 12.1935 |
+| MCZERO -> FD upstream face (surveyed; stationing 810,422.324 m) | 810,508.171 | 2,703.564248 | 173,028.112 | 286,900.494 | 286,900 | 14.5547 |
+| MCZERO -> ND upstream face (surveyed; stationing 993.350 m) | 993.424 | 3.313707 | 212.077 | 114,084.459 | 114,084 | 12.2059 |
+| ND at the quoted 1015 m -> FD (superseded ND placement) | 809,494.148 | 2,700.181830 | 172,811.637 | 286,684.019 | 286,684 | 14.5618 |
+| ND under the mast -> FD from the Ant-2 fix (superseded 2014-note geometry) | 809,616.263 | 2,700.589164 | 172,837.706 | 286,710.088 | 286,710 | 14.5812 |
+| NuMI target -> Lake Vermilion (-200 ft) | 739,879.956 | 2,467.973881 | 157,950.328 | 271,822.710 | 271,823 | 3.1682 |
+| ND upstream face -> Lake Vermilion (-200 ft) | 738,885.576 | 2,464.656986 | 157,738.047 | 271,610.429 | 271,610 | 3.1576 |
+| NuMI target -> Lake Superior, Two Harbors (-100 ft) | 633,442.910 | 2,112.938110 | 135,228.039 | 249,100.421 | 249,100 | 8.5068 |
+| ND upstream face -> Lake Superior, Two Harbors (-100 ft) | 632,448.627 | 2,109.621539 | 135,015.779 | 248,888.160 | 248,888 | 8.5261 |
+| NuMI target -> MINOS FD (validation of the target position) | 735,344.614 | 2,452.845607 | 156,982.119 | 270,854.501 | 270,855 | 0.0000 |
+| NuMI target -> decay-pipe end (TDR design axis) | 724.184 | 2.415619 | 154.600 | 114,026.981 | 114,027 | 0.0197 |
+
+
+## Beam timeline relative to the GPS timestamp
+
+GPS timestamp -> beam at the ND upstream face (measured).  The beam crosses NOvA ND upstream face centre (Fermilab alignment survey) at t_anchor after the GPS timestamp; the beam origin (NuMI target (TDR 1998) upstream face) is then at t_anchor − L(origin → anchor)/c and every site at t_origin + L(origin → site)/c (straight chords, neutrinos at c).
+
+| quantity | value |
+|:---|:---|
+| t_anchor (NOvA ND upstream face centre (Fermilab alignment survey)) | 1,779.255965 µs = 113,872.382 ticks; sum of the timing shifts (1,561.255965 µs + 218.000000 µs) |
+| L(NuMI target (TDR 1998) upstream face → NOvA ND upstream face centre (Fermilab alignment survey)) | 994.424 m, ToF 3.317043 µs = 212.291 ticks |
+| beam at NuMI target (TDR 1998) upstream face | 1,775.938922 µs = 113,660.091 ticks (integer 113,660) after the GPS timestamp |
+| epoch uncertainty (1σ, timing only) | ±50.0 ns = ±3.200 ticks; carried unchanged to every site |
+
+| id | site | L from origin (m) | ToF from origin (µs) | t after GPS (µs) | ticks | integer | t − t_anchor (µs) |
+|:---|:---|---:|---:|---:|---:|---:|---:|
+| target | NuMI target (TDR 1998) upstream face | 0.000 | 0.000000 | 1,775.938922 | 113,660.091 | 113,660 | -3.317043 |
+| mczero | MCZERO horn 1 upstream face, (TDR 1998) | 1.000 | 0.003336 | 1,775.942258 | 113,660.305 | 113,660 | -3.313706 |
+| decay-end | NuMI decay pipe end (TDR 1998) | 724.184 | 2.415619 | 1,778.354541 | 113,814.691 | 113,815 | -0.901423 |
+| fnal-mast | FNAL MINOS Surface Building mast antenna | 949.664 | 3.167740 | 1,779.106662 | 113,862.826 | 113,863 | -0.149303 |
+| nd | NOvA ND upstream face centre (Fermilab alignment survey) | 994.424 | 3.317043 | 1,779.255965 | 113,872.382 | 113,872 | +0.000000 |
+| nd-1015 | ND placed 1015 m along the beam (quoted placement, superseded by the survey) | 1,015.079 | 3.385939 | 1,779.324861 | 113,876.791 | 113,877 | +0.068896 |
+| nd-under-mast | ND endpoint if it were under the MINOS mast (105 + 15 m down) | 948.400 | 3.163524 | 1,779.102446 | 113,862.557 | 113,863 | -0.153519 |
+| fd | NOvA FD upstream face centre (Fermilab alignment survey) | 810,509.171 | 2,703.567584 | 4,479.506506 | 286,688.416 | 286,688 | +2,700.250542 |
+| fd1 | Ash River Ant-1 (FD front-face centre) | 810,564.569 | 2,703.752372 | 4,479.691294 | 286,700.243 | 286,700 | +2,700.435329 |
+| fd2 | Ash River Ant-2 fix, front face via -19.8 m (antenna-derived, superseded) | 810,564.610 | 2,703.752507 | 4,479.691430 | 286,700.251 | 286,700 | +2,700.435465 |
+| fd3 | Ash River Ant-3 (FD front-face centre) | 810,566.168 | 2,703.757703 | 4,479.696625 | 286,700.584 | 286,701 | +2,700.440660 |
+| vermilion | Lake Vermilion (200 ft below the surface) | 739,879.956 | 2,467.973881 | 4,243.912804 | 271,610.419 | 271,610 | +2,464.656839 |
+| two-harbors | Lake Superior, Two Harbors (100 ft below the surface) | 633,442.910 | 2,112.938110 | 3,888.877032 | 248,888.130 | 248,888 | +2,109.621067 |
+| minos-fd | MINOS Far Detector (supermodule midpoint, Soudan) | 735,344.614 | 2,452.845607 | 4,228.784529 | 270,642.210 | 270,642 | +2,449.528565 |
+| nd-left | NOvA ND upstream face centre (Fermilab alignment survey), left edge | 994.450 | 3.317127 | 1,779.256049 | 113,872.387 | 113,872 | +0.000085 |
+| nd-right | NOvA ND upstream face centre (Fermilab alignment survey), right edge | 994.403 | 3.316971 | 1,779.255894 | 113,872.377 | 113,872 | -0.000071 |
+| nd-top | NOvA ND upstream face centre (Fermilab alignment survey), top edge | 994.419 | 3.317025 | 1,779.255947 | 113,872.381 | 113,872 | -0.000018 |
+| nd-bottom | NOvA ND upstream face centre (Fermilab alignment survey), bottom edge | 994.434 | 3.317074 | 1,779.255996 | 113,872.384 | 113,872 | +0.000031 |
+| fd-left | NOvA FD upstream face centre (Fermilab alignment survey), left edge | 810,509.277 | 2,703.567935 | 4,479.506858 | 286,688.439 | 286,688 | +2,700.250893 |
+| fd-right | NOvA FD upstream face centre (Fermilab alignment survey), right edge | 810,509.066 | 2,703.567233 | 4,479.506156 | 286,688.394 | 286,688 | +2,700.250191 |
+| fd-top | NOvA FD upstream face centre (Fermilab alignment survey), top edge | 810,509.132 | 2,703.567452 | 4,479.506374 | 286,688.408 | 286,688 | +2,700.250409 |
+| fd-bottom | NOvA FD upstream face centre (Fermilab alignment survey), bottom edge | 810,509.211 | 2,703.567717 | 4,479.506639 | 286,688.425 | 286,688 | +2,700.250674 |
 
 
 ## Opening angles
@@ -450,14 +487,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 2,700.250552 µs = 172,816.035 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 4,261.506517 µs = 272,736.417 ticks |
-| total, integer (round) | 272,736 ticks (residual -6.52 ns) |
+| total offset | 4,479.506517 µs = 286,688.417 ticks |
+| total, integer (round) | 286,688 ticks (residual -6.52 ns) |
 
 
 ### Trigger window
@@ -466,7 +504,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [171,536.04, 174,736.04) ticks |
-| relative to flight time + shifts | [271,456.42, 274,656.42) ticks |
+| relative to flight time + shifts | [285,408.42, 288,608.42) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -527,13 +565,14 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | NOvA ND upstream face centre (Fermilab alignment survey): endpoint offset ±1 m, worst case along the chord | 3.34 | 0.213 | systematic | yes |
 | NOvA FD upstream face centre (Fermilab alignment survey): endpoint offset ±1 m, worst case along the chord | 3.34 | 0.213 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 1.30 | 0.083 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 1.906 ticks = 29.8 ns |
-| linear sum of combined items | 2.309 ticks = 36.1 ns |
+| root-sum-square of combined items | 3.724 ticks = 58.2 ns |
+| linear sum of combined items | 5.509 ticks = 86.1 ns |
 
 
 ## Baseline: NuMI target -> FD upstream face (surveyed)
@@ -607,14 +646,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 2,703.567584 µs = 173,028.325 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 4,264.823549 µs = 272,948.707 ticks |
-| total, integer (round) | 272,949 ticks (residual +4.58 ns) |
+| total offset | 4,482.823549 µs = 286,900.707 ticks |
+| total, integer (round) | 286,901 ticks (residual +4.58 ns) |
 
 
 ### Trigger window
@@ -623,7 +663,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [171,748.33, 174,948.33) ticks |
-| relative to flight time + shifts | [271,668.71, 274,868.71) ticks |
+| relative to flight time + shifts | [285,620.71, 288,820.71) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -683,13 +723,14 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | NuMI target (TDR 1998) upstream face: endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
 | NOvA FD upstream face centre (Fermilab alignment survey): endpoint offset ±1 m, worst case along the chord | 3.34 | 0.213 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 1.30 | 0.083 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 2.174 ticks = 34.0 ns |
-| linear sum of combined items | 3.163 ticks = 49.4 ns |
+| root-sum-square of combined items | 3.869 ticks = 60.4 ns |
+| linear sum of combined items | 6.363 ticks = 99.4 ns |
 
 
 ## Baseline: NuMI target -> ND upstream face (surveyed)
@@ -763,14 +804,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 3.317043 µs = 212.291 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 1,564.573007 µs = 100,132.672 ticks |
-| total, integer (round) | 100,133 ticks (residual +5.12 ns) |
+| total offset | 1,782.573007 µs = 114,084.672 ticks |
+| total, integer (round) | 114,085 ticks (residual +5.12 ns) |
 
 
 ### Trigger window
@@ -779,7 +821,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [-1,067.71, 2,132.29) ticks |
-| relative to flight time + shifts | [98,852.67, 102,052.67) ticks |
+| relative to flight time + shifts | [112,804.67, 116,004.67) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -839,13 +881,14 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | NuMI target (TDR 1998) upstream face: endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
 | NOvA ND upstream face centre (Fermilab alignment survey): endpoint offset ±1 m, worst case along the chord | 3.34 | 0.213 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 0.00 | 0.000 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 2.174 ticks = 34.0 ns |
-| linear sum of combined items | 3.163 ticks = 49.4 ns |
+| root-sum-square of combined items | 3.869 ticks = 60.4 ns |
+| linear sum of combined items | 6.363 ticks = 99.4 ns |
 
 
 ## Baseline: MCZERO -> FD upstream face (surveyed; stationing 810,422.324 m)
@@ -918,14 +961,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 2,703.564248 µs = 173,028.112 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 4,264.820213 µs = 272,948.494 ticks |
-| total, integer (round) | 272,948 ticks (residual -7.71 ns) |
+| total offset | 4,482.820213 µs = 286,900.494 ticks |
+| total, integer (round) | 286,900 ticks (residual -7.71 ns) |
 
 
 ### Trigger window
@@ -934,7 +978,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [171,748.11, 174,948.11) ticks |
-| relative to flight time + shifts | [271,668.49, 274,868.49) ticks |
+| relative to flight time + shifts | [285,620.49, 288,820.49) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -993,13 +1037,14 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 |:---|---:|---:|:---|:---|
 | NOvA FD upstream face centre (Fermilab alignment survey): endpoint offset ±1 m, worst case along the chord | 3.34 | 0.213 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 1.30 | 0.083 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 1.894 ticks = 29.6 ns |
-| linear sum of combined items | 2.095 ticks = 32.7 ns |
+| root-sum-square of combined items | 3.718 ticks = 58.1 ns |
+| linear sum of combined items | 5.295 ticks = 82.7 ns |
 
 
 ## Baseline: MCZERO -> ND upstream face (surveyed; stationing 993.350 m)
@@ -1072,14 +1117,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 3.313707 µs = 212.077 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 1,564.569672 µs = 100,132.459 ticks |
-| total, integer (round) | 100,132 ticks (residual -7.17 ns) |
+| total offset | 1,782.569672 µs = 114,084.459 ticks |
+| total, integer (round) | 114,084 ticks (residual -7.17 ns) |
 
 
 ### Trigger window
@@ -1088,7 +1134,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [-1,067.92, 2,132.08) ticks |
-| relative to flight time + shifts | [98,852.46, 102,052.46) ticks |
+| relative to flight time + shifts | [112,804.46, 116,004.46) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -1147,13 +1193,14 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 |:---|---:|---:|:---|:---|
 | NOvA ND upstream face centre (Fermilab alignment survey): endpoint offset ±1 m, worst case along the chord | 3.34 | 0.213 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 0.00 | 0.000 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 1.894 ticks = 29.6 ns |
-| linear sum of combined items | 2.095 ticks = 32.7 ns |
+| root-sum-square of combined items | 3.718 ticks = 58.1 ns |
+| linear sum of combined items | 5.295 ticks = 82.7 ns |
 
 
 ## Baseline: ND at the quoted 1015 m -> FD (superseded ND placement)
@@ -1225,14 +1272,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 2,700.181830 µs = 172,811.637 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 4,261.437794 µs = 272,732.019 ticks |
-| total, integer (round) | 272,732 ticks (residual -0.29 ns) |
+| total offset | 4,479.437794 µs = 286,684.019 ticks |
+| total, integer (round) | 286,684 ticks (residual -0.29 ns) |
 
 
 ### Trigger window
@@ -1241,7 +1289,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [171,531.64, 174,731.64) ticks |
-| relative to flight time + shifts | [271,452.02, 274,652.02) ticks |
+| relative to flight time + shifts | [285,404.02, 288,604.02) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -1300,13 +1348,14 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 |:---|---:|---:|:---|:---|
 | NOvA FD upstream face centre (Fermilab alignment survey): endpoint offset ±1 m, worst case along the chord | 3.34 | 0.213 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 1.30 | 0.083 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 1.894 ticks = 29.6 ns |
-| linear sum of combined items | 2.095 ticks = 32.7 ns |
+| root-sum-square of combined items | 3.718 ticks = 58.1 ns |
+| linear sum of combined items | 5.295 ticks = 82.7 ns |
 
 
 ## Baseline: ND under the mast -> FD from the Ant-2 fix (superseded 2014-note geometry)
@@ -1378,14 +1427,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 2,700.589164 µs = 172,837.706 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 4,261.845128 µs = 272,758.088 ticks |
-| total, integer (round) | 272,758 ticks (residual -1.38 ns) |
+| total offset | 4,479.845128 µs = 286,710.088 ticks |
+| total, integer (round) | 286,710 ticks (residual -1.38 ns) |
 
 
 ### Trigger window
@@ -1394,7 +1444,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [171,557.71, 174,757.71) ticks |
-| relative to flight time + shifts | [271,478.09, 274,678.09) ticks |
+| relative to flight time + shifts | [285,430.09, 288,630.09) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -1458,13 +1508,14 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | ND endpoint if it were under the MINOS mast (105 + 15 m down): coordinate quantization 1" (worst case) | 62.70 | 4.013 | precision | no |
 | Ash River Ant-2 fix, front face via -19.8 m (antenna-derived, superseded): endpoint offset ±2 m, worst case along the chord | 6.67 | 0.427 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 1.30 | 0.083 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 3.436 ticks = 53.7 ns |
-| linear sum of combined items | 6.712 ticks = 104.9 ns |
+| root-sum-square of combined items | 4.695 ticks = 73.4 ns |
+| linear sum of combined items | 9.912 ticks = 154.9 ns |
 
 
 ## Baseline: NuMI target -> Lake Vermilion (-200 ft)
@@ -1537,14 +1588,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 2,467.973881 µs = 157,950.328 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 4,029.229846 µs = 257,870.710 ticks |
-| total, integer (round) | 257,871 ticks (residual +4.53 ns) |
+| total offset | 4,247.229846 µs = 271,822.710 ticks |
+| total, integer (round) | 271,823 ticks (residual +4.53 ns) |
 
 
 ### Trigger window
@@ -1553,7 +1605,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [156,670.33, 159,870.33) ticks |
-| relative to flight time + shifts | [256,590.71, 259,790.71) ticks |
+| relative to flight time + shifts | [270,542.71, 273,742.71) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -1613,13 +1665,14 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | Lake Vermilion (200 ft below the surface): height ±1 m (1σ) | 0.19 | 0.012 | systematic | yes |
 | Lake Vermilion (200 ft below the surface): endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 1.16 | 0.075 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 2.412 ticks = 37.7 ns |
-| linear sum of combined items | 4.029 ticks = 63.0 ns |
+| root-sum-square of combined items | 4.007 ticks = 62.6 ns |
+| linear sum of combined items | 7.229 ticks = 113.0 ns |
 
 
 ## Baseline: ND upstream face -> Lake Vermilion (-200 ft)
@@ -1693,14 +1746,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 2,464.656986 µs = 157,738.047 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 4,025.912951 µs = 257,658.429 ticks |
-| total, integer (round) | 257,658 ticks (residual -6.70 ns) |
+| total offset | 4,243.912951 µs = 271,610.429 ticks |
+| total, integer (round) | 271,610 ticks (residual -6.70 ns) |
 
 
 ### Trigger window
@@ -1709,7 +1763,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [156,458.05, 159,658.05) ticks |
-| relative to flight time + shifts | [256,378.43, 259,578.43) ticks |
+| relative to flight time + shifts | [270,330.43, 273,530.43) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -1770,13 +1824,14 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | Lake Vermilion (200 ft below the surface): height ±1 m (1σ) | 0.19 | 0.012 | systematic | yes |
 | Lake Vermilion (200 ft below the surface): endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 1.16 | 0.074 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 2.174 ticks = 34.0 ns |
-| linear sum of combined items | 3.175 ticks = 49.6 ns |
+| root-sum-square of combined items | 3.869 ticks = 60.4 ns |
+| linear sum of combined items | 6.375 ticks = 99.6 ns |
 
 
 ## Baseline: NuMI target -> Lake Superior, Two Harbors (-100 ft)
@@ -1849,14 +1904,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 2,112.938110 µs = 135,228.039 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 3,674.194075 µs = 235,148.421 ticks |
-| total, integer (round) | 235,148 ticks (residual -6.57 ns) |
+| total offset | 3,892.194075 µs = 249,100.421 ticks |
+| total, integer (round) | 249,100 ticks (residual -6.57 ns) |
 
 
 ### Trigger window
@@ -1865,7 +1921,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [133,948.04, 137,148.04) ticks |
-| relative to flight time + shifts | [233,868.42, 237,068.42) ticks |
+| relative to flight time + shifts | [247,820.42, 251,020.42) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -1925,13 +1981,14 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | Lake Superior, Two Harbors (100 ft below the surface): height ±1 m (1σ) | 0.17 | 0.011 | systematic | yes |
 | Lake Superior, Two Harbors (100 ft below the surface): endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 0.99 | 0.063 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 2.412 ticks = 37.7 ns |
-| linear sum of combined items | 4.027 ticks = 62.9 ns |
+| root-sum-square of combined items | 4.007 ticks = 62.6 ns |
+| linear sum of combined items | 7.227 ticks = 112.9 ns |
 
 
 ## Baseline: ND upstream face -> Lake Superior, Two Harbors (-100 ft)
@@ -2005,14 +2062,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 2,109.621539 µs = 135,015.779 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 3,670.877504 µs = 234,936.160 ticks |
-| total, integer (round) | 234,936 ticks (residual -2.50 ns) |
+| total offset | 3,888.877504 µs = 248,888.160 ticks |
+| total, integer (round) | 248,888 ticks (residual -2.50 ns) |
 
 
 ### Trigger window
@@ -2021,7 +2079,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [133,735.78, 136,935.78) ticks |
-| relative to flight time + shifts | [233,656.16, 236,856.16) ticks |
+| relative to flight time + shifts | [247,608.16, 250,808.16) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -2082,13 +2140,14 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 | Lake Superior, Two Harbors (100 ft below the surface): height ±1 m (1σ) | 0.17 | 0.011 | systematic | yes |
 | Lake Superior, Two Harbors (100 ft below the surface): endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 0.99 | 0.063 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 2.174 ticks = 34.0 ns |
-| linear sum of combined items | 3.173 ticks = 49.6 ns |
+| root-sum-square of combined items | 3.869 ticks = 60.4 ns |
+| linear sum of combined items | 6.373 ticks = 99.6 ns |
 
 
 ## Baseline: NuMI target -> MINOS FD (validation of the target position)
@@ -2158,14 +2217,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 2,452.845607 µs = 156,982.119 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 4,014.101572 µs = 256,902.501 ticks |
-| total, integer (round) | 256,903 ticks (residual +7.80 ns) |
+| total offset | 4,232.101572 µs = 270,854.501 ticks |
+| total, integer (round) | 270,855 ticks (residual +7.80 ns) |
 
 
 ### Trigger window
@@ -2174,7 +2234,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [155,702.12, 158,902.12) ticks |
-| relative to flight time + shifts | [255,622.50, 258,822.50) ticks |
+| relative to flight time + shifts | [269,574.50, 272,774.50) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -2232,13 +2292,14 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 |:---|---:|---:|:---|:---|
 | NuMI target (TDR 1998) upstream face: endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 1.15 | 0.074 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 2.163 ticks = 33.8 ns |
-| linear sum of combined items | 2.949 ticks = 46.1 ns |
+| root-sum-square of combined items | 3.863 ticks = 60.4 ns |
+| linear sum of combined items | 6.149 ticks = 96.1 ns |
 
 
 ## Baseline: NuMI target -> decay-pipe end (TDR design axis)
@@ -2310,14 +2371,15 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 | shift | value (µs) | ticks | detail |
 |:---|---:|---:|:---|
 | Main Injector 141-turn shift (2012 shutdown) | 1,561.255965 | 99,920.382 | 141 turns × 588 buckets / 53.1034 MHz: T_rev = 11.072737 µs = 708.655 ticks/turn; 1.882 ticks per kHz of RF error; beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF |
+| Measured GPS -> ND residual offset | 218.000000 | 13,952.000 | ±50.0 ns (1σ); measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs) |
 
 | quantity | value |
 |:---|:---|
 | time of flight | 2.415619 µs = 154.600 ticks |
-| sum of timing shifts | 1,561.255965 µs = 99,920.382 ticks |
+| sum of timing shifts | 1,779.255965 µs = 113,872.382 ticks |
 | Sagnac included | no |
-| total offset | 1,563.671584 µs = 100,074.981 ticks |
-| total, integer (round) | 100,075 ticks (residual +0.29 ns) |
+| total offset | 1,781.671584 µs = 114,026.981 ticks |
+| total, integer (round) | 114,027 ticks (residual +0.29 ns) |
 
 
 ### Trigger window
@@ -2326,7 +2388,7 @@ Each row is one change to the endpoints, applied in order. ΔL is the change fro
 |:---|:---|
 | window | [t − 20 µs, t + 30 µs), width 50 µs |
 | relative to flight time only | [-1,125.40, 2,074.60) ticks |
-| relative to flight time + shifts | [98,794.98, 101,994.98) ticks |
+| relative to flight time + shifts | [112,746.98, 115,946.98) ticks |
 | microslice | 50 µs = 3,200.0 ticks |
 | microslices overlapped | 1 to 2 (record up to 100 µs) |
 
@@ -2384,10 +2446,11 @@ Change of the chord for a unit change of each input, evaluated at the final endp
 |:---|---:|---:|:---|:---|
 | NuMI target (TDR 1998) upstream face: endpoint offset ±5 m, worst case along the chord | 16.68 | 1.067 | systematic | yes |
 | Main Injector 141-turn shift (2012 shutdown): RF frequency ±1000 Hz | 29.40 | 1.882 | systematic | yes |
+| Measured GPS -> ND residual offset: ±50 ns (1σ) | 50.00 | 3.200 | systematic | yes |
 | integer rounding of the final tick count | 7.81 | 0.500 | convention | no |
 | Sagnac term (not applied) | 0.00 | 0.000 | neglected | no |
 
 | quantity | value |
 |:---|:---|
-| root-sum-square of combined items | 2.163 ticks = 33.8 ns |
-| linear sum of combined items | 2.949 ticks = 46.1 ns |
+| root-sum-square of combined items | 3.863 ticks = 60.4 ns |
+| linear sum of combined items | 6.149 ticks = 96.1 ns |

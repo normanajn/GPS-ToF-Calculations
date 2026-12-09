@@ -334,6 +334,8 @@ def error_budget(a: Site, b: Site, s: Settings, sens: List[Dict[str, Any]],
             add("%s: coordinate quantization %g\" (RMS of uniform rounding)" % (x.name, q), rms / C, "precision", True)
             add("%s: coordinate quantization %g\" (worst case)" % (x.name, q), worst / C, "precision", False)
     for t in shifts:
+        if t.uncertainty_s:
+            add("%s: ±%g ns (1σ)" % (t.name, t.uncertainty_s * 1e9), t.uncertainty_s, "systematic", True)
         if t.rf_uncertainty_hz and t.rf_sensitivity_s_per_hz is not None:
             add("%s: RF frequency ±%g Hz" % (t.name, t.rf_uncertainty_hz),
                 abs(t.rf_sensitivity_s_per_hz) * t.rf_uncertainty_hz, "systematic", True)
@@ -389,7 +391,9 @@ def compute_baseline(problem: Problem, bl: Baseline) -> Dict[str, Any]:
     shifts = []
     for ts in problem.timing_shifts:
         v = ts.value_s
-        row = {"name": ts.name, "seconds": v, "us": v * 1e6, "ticks": _ticks(v, s), "notes": ts.notes}
+        row = {"name": ts.name, "seconds": v, "us": v * 1e6, "ticks": _ticks(v, s), "notes": ts.notes,
+               "uncertainty_ns": ts.uncertainty_s * 1e9 if ts.uncertainty_s is not None else None,
+               "sigma_ns": ts.sigma_s * 1e9}
         if ts.t_rev_s is not None:
             row.update({"turns": ts.turns, "buckets_per_turn": ts.buckets_per_turn, "rf_hz": ts.rf_hz,
                         "t_rev_us": ts.t_rev_s * 1e6, "ticks_per_turn": _ticks(ts.t_rev_s, s),
@@ -543,6 +547,60 @@ def compute_face(problem: Problem, parent: Site) -> Dict[str, Any]:
     return out
 
 
+def compute_timeline(problem: Problem) -> Optional[Dict[str, Any]]:
+    """Beam crossing time of every site relative to the GPS timestamp.
+
+    The anchor fixes t_anchor at one site (default: the sum of the timing
+    shifts); the beam origin is then at t_origin = t_anchor - L(origin->anchor)/c
+    and any site x at t_origin + L(origin->x)/c (straight chords, neutrinos at c,
+    Sagnac added per chord if apply_sagnac)."""
+    ta = problem.timing_anchor
+    if ta is None:
+        return None
+    s = problem.settings
+    st = final_stage(s)
+    o, an = problem.site(ta.origin), problem.site(ta.site)
+    po = site_point(o, s, st)
+
+    def leg(x: Site) -> Tuple[float, float]:
+        px = site_point(x, s, st)
+        L = norm(vsub(px, po))
+        t = L / C
+        if s.apply_sagnac:
+            t += OMEGA_EARTH * (po[0] * px[1] - po[1] * px[0]) / (C * C)
+        return L, t
+
+    shifts = [{"name": t.name, "us": t.value_s * 1e6, "ticks": _ticks(t.value_s, s), "sigma_ns": t.sigma_s * 1e9}
+              for t in problem.timing_shifts]
+    from_shifts = ta.seconds is None
+    t_anchor = sum(t.value_s for t in problem.timing_shifts) if from_shifts else ta.seconds
+    # 1σ of the anchor epoch: explicit, else the shifts' uncertainties in quadrature
+    sigma = ta.uncertainty_s if ta.uncertainty_s is not None else (
+        math.sqrt(sum(t.sigma_s ** 2 for t in problem.timing_shifts)) if from_shifts else None)
+    L_an, tof_an = leg(an)
+    t_origin = t_anchor - tof_an
+    rows = []
+    for x in problem.sites:
+        L, tof = leg(x)
+        t = t_origin + tof
+        rows.append({"id": x.id, "name": x.name, "L_from_origin_m": L, "tof_from_origin_us": tof * 1e6,
+                     "t_us": t * 1e6, "ticks": _ticks(t, s), "ticks_int": _round(_ticks(t, s), s.rounding),
+                     "dt_vs_anchor_us": (t - t_anchor) * 1e6, "is_origin": x is o, "is_anchor": x is an})
+    return {
+        "name": ta.name or "GPS timestamp -> beam at %s" % an.name, "notes": ta.notes,
+        "anchor_id": an.id, "anchor": an.name, "origin_id": o.id, "origin": o.name,
+        "anchor_from_shifts": from_shifts, "shifts": shifts,
+        "t_anchor_us": t_anchor * 1e6, "t_anchor_ticks": _ticks(t_anchor, s),
+        "uncertainty_us": sigma * 1e6 if sigma is not None else None,
+        "uncertainty_ticks": _ticks(sigma, s) if sigma is not None else None,
+        "uncertainty_from_shifts": ta.uncertainty_s is None and sigma is not None,
+        "L_origin_anchor_m": L_an, "tof_origin_anchor_us": tof_an * 1e6, "tof_origin_anchor_ticks": _ticks(tof_an, s),
+        "t_origin_us": t_origin * 1e6, "t_origin_ticks": _ticks(t_origin, s),
+        "t_origin_ticks_int": _round(_ticks(t_origin, s), s.rounding),
+        "includes_sagnac": s.apply_sagnac, "sites": rows,
+    }
+
+
 def compute_all(problem: Problem) -> Dict[str, Any]:
     from . import __version__
     import datetime
@@ -563,4 +621,5 @@ def compute_all(problem: Problem) -> Dict[str, Any]:
         "baselines": [compute_baseline(problem, b) for b in problem.baselines],
         "opening_angles": [compute_opening_angle(problem, oa) for oa in problem.opening_angles],
         "faces": [compute_face(problem, x) for x in problem.sites if x.face],
+        "gps_timeline": compute_timeline(problem),
     }

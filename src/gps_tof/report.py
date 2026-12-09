@@ -166,6 +166,8 @@ def render_baseline(doc: Doc, b: Dict[str, Any], st: Dict[str, Any]):
                 detail = "%g turns × %g buckets / %s MHz: T_rev = %s µs = %s ticks/turn; %s ticks per kHz of RF error" % (
                     sh["turns"], sh["buckets_per_turn"], doc.n(sh["rf_hz"] / 1e6, 4), doc.n(sh["t_rev_us"], 6),
                     doc.n(sh["ticks_per_turn"], 3), doc.n(sh["ticks_per_khz_rf"], 3))
+            if sh.get("uncertainty_ns") is not None:
+                detail = (detail + "; " if detail else "") + "±%s ns (1σ)" % doc.n(sh["uncertainty_ns"], 1)
             if sh.get("notes"):
                 detail = (detail + "; " if detail else "") + sh["notes"]
             t.add(sh["name"], doc.n(sh["us"], 6), doc.n(sh["ticks"], 3), detail)
@@ -302,6 +304,30 @@ def render(result: Dict[str, Any], fmt: str = "md") -> str:
             if has_axis:
                 row.append(doc.n(b["beam_axis"]["chord_vs_axis"]["angle_mrad"], 4) if b.get("beam_axis") else "-")
             t.add(*row)
+        doc.table(t)
+    if result.get("gps_timeline"):
+        g = result["gps_timeline"]
+        doc.h(2, "Beam timeline relative to the GPS timestamp")
+        src = ("sum of the timing shifts (%s)" % " + ".join("%s µs" % doc.n(x["us"], 6) for x in g["shifts"])
+               if g["anchor_from_shifts"] else "given directly")
+        doc.p("%s.  The beam crosses %s at t_anchor after the GPS timestamp; the beam origin (%s) is then at "
+              "t_anchor − L(origin → anchor)/c and every site at t_origin + L(origin → site)/c (straight chords, "
+              "neutrinos at c%s)." % (g["name"], g["anchor"], g["origin"], ", Sagnac included" if g["includes_sagnac"] else ""))
+        rows = [("t_anchor (%s)" % g["anchor"], "%s µs = %s ticks; %s" % (doc.n(g["t_anchor_us"], 6), doc.n(g["t_anchor_ticks"], 3), src)),
+                ("L(%s → %s)" % (g["origin"], g["anchor"]), "%s m, ToF %s µs = %s ticks" % (doc.n(g["L_origin_anchor_m"], 3), doc.n(g["tof_origin_anchor_us"], 6), doc.n(g["tof_origin_anchor_ticks"], 3))),
+                ("beam at %s" % g["origin"], "%s µs = %s ticks (integer %s) after the GPS timestamp" % (doc.n(g["t_origin_us"], 6), doc.n(g["t_origin_ticks"], 3), doc.n(g["t_origin_ticks_int"])))]
+        if g.get("uncertainty_us") is not None:
+            rows.append(("epoch uncertainty (1σ, timing only)", "±%s ns = ±%s ticks%s; carried unchanged to every site" % (
+                doc.n(g["uncertainty_us"] * 1e3, 1), doc.n(g["uncertainty_ticks"], 3),
+                " (timing-shift uncertainties in quadrature)" if g.get("uncertainty_from_shifts") else "")))
+        if g.get("notes"):
+            rows.append(("notes", g["notes"]))
+        doc.kv(rows)
+        t = Table(["id", "site", "L from origin (m)", "ToF from origin (µs)", "t after GPS (µs)", "ticks", "integer", "t − t_anchor (µs)"],
+                  ["l", "l", "r", "r", "r", "r", "r", "r"])
+        for x in g["sites"]:
+            t.add(x["id"], x["name"], doc.n(x["L_from_origin_m"], 3), doc.n(x["tof_from_origin_us"], 6), doc.n(x["t_us"], 6),
+                  doc.n(x["ticks"], 3), doc.n(x["ticks_int"]), doc.sn(x["dt_vs_anchor_us"], 6))
         doc.table(t)
     if result.get("opening_angles"):
         doc.h(2, "Opening angles")

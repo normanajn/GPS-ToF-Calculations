@@ -70,6 +70,7 @@ def test_compute_all_carries_faces_and_edge_sites(nova):
 def test_face_on_a_geodetic_site_uses_the_global_axis_and_validates():
     base = load_yaml(ROOT / "config" / "nova.yaml")
     d = dict(base)
+    d.pop("timing_anchor", None)
     d["sites"] = [s for s in base["sites"] if s["id"] in ("target", "minos-fd")] + [
         {"name": "G", "id": "g", "lat": 41.84, "lon": -88.27, "height_m": 100.0, "face": {"half_width_m": 1.5}}]
     d["baselines"] = [{"from": "target", "to": "g"}]

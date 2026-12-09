@@ -11,6 +11,12 @@ horizontal antenna-to-endpoint offsets), followed by timing shifts, the trigger 
 chord geometry, non-geometric effects (Sagnac, neutrino mass, cable delays), sensitivities
 and an error budget.
 
+A `timing_anchor` ties the beam to the GPS timestamp at one site.  For NOvA the beam
+crosses the ND upstream face 141 MI turns + 218 µs (measured) = 1779.256 µs after the GPS
+timestamp; subtracting the target → ND flight time (994.424 m, 3.317 µs) puts the beam at
+the NuMI target at **1775.939 µs ± 50 ns = 113660.091 ± 3.2 ticks** after the GPS timestamp, and the
+report lists every other site's crossing time on the same timeline.
+
 ```
 $ gps-tof -c config/nova.yaml -f md -o reports/nova.md
 ```

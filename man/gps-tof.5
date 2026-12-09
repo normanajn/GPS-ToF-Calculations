@@ -1,4 +1,4 @@
-.TH GPS-TOF 5 "2026-11-05" "gps-tof 0.8.0" "File Formats"
+.TH GPS-TOF 5 "2026-11-05" "gps-tof 0.9.0" "File Formats"
 .SH NAME
 gps-tof.yaml \- configuration file format for gps-tof
 .SH DESCRIPTION
@@ -123,7 +123,17 @@ each chord and whether the two endpoints lie on the same side of the axis.
 .SS timing_shifts
 List of fixed offsets added to the flight time.  Each has \fBname\fR and either
 \fBseconds\fR, or \fBturns\fR, \fBbuckets_per_turn\fR and \fBrf_hz\fR (value = turns *
-buckets / f_RF).  \fBrf_uncertainty_hz\fR adds an error-budget entry.
+buckets / f_RF).  \fBrf_uncertainty_hz\fR adds an error-budget entry, as does
+\fBuncertainty_us\fR (or \fBuncertainty_s\fR), the 1\(*s uncertainty of the shift itself.
+.SS timing_anchor
+A measured epoch tying the beam to the GPS timestamp: \fB{site, origin, us, uncertainty_us,
+name, notes}\fR.  The beam crosses \fBsite\fR at \fBus\fR microseconds after the GPS timestamp
+(or \fBseconds\fR; if neither is given, at the sum of \fBtiming_shifts\fR).  Its 1\(*s is
+\fBuncertainty_us\fR, or by default the timing-shift uncertainties combined in quadrature.  The beam origin
+\fBorigin\fR (the NuMI target) is then at t_anchor \- L(origin\(->site)/c and every site X at
+t_origin + L(origin\(->X)/c.  The report section "Beam timeline relative to the GPS timestamp"
+and the JSON key \fBgps_timeline\fR list these times in microseconds and ticks.
+\fB\-\-no\-timing\-shifts\fR also drops an anchor whose epoch came from the shifts.
 .SH EXAMPLE
 .nf
 project: "NOvA NuMI -> Ash River timing offsets"
@@ -156,6 +166,8 @@ opening_angles:
   - {vertex: target, a: nd, b: fd2, label: "ND vs FD from the target", axis_to: decay-end}
 timing_shifts:
   - {name: "MI 141-turn shift", turns: 141, buckets_per_turn: 588, rf_hz: 53.1034e+6, rf_uncertainty_hz: 1000}
+  - {name: "Measured GPS -> ND residual", seconds: 218.0e-6, uncertainty_us: 0.050}
+timing_anchor: {site: nd, origin: target}   # beam at ND = 141 turns + 218 us after GPS
 .fi
 .SH SEE ALSO
 .BR gps-tof (1)

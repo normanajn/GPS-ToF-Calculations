@@ -30,7 +30,7 @@
 \maketitle
 
 \begin{abstract}
-This note derives, in full, the straight-line distances between the NuMI target, the NOvA Near Detector (\ND), the NOvA Far Detector (\FD) at Ash River and the MINOS Far Detector at Soudan, and the corresponding neutrino times of flight in SI units and in \SI{64}{MHz} NOvA clock ticks.  Five coordinate systems are used and written out explicitly: a spherical Earth, WGS84 geodetic coordinates and the Earth-centred Earth-fixed (ECEF) frame, the Fermilab Site Coordinate System (a double stereographic projection), the NuMI beamline system with origin MCZERO in which the Fermilab alignment group surveyed both NOvA upstream-face centres, and a beam-axis frame used for off-axis and opening angles.  The target is taken from the 1998 NuMI Technical Design Report beam sheet; the detector endpoints are the surveyed face centres.  Two further sites, points \SI{200}{ft} below the surface of Lake Vermilion and \SI{100}{ft} below that of Lake Superior at Two Harbors, are carried through the same chain.  Every correction between the reference model and the final result is tabulated, together with chord geometry, the Main Injector timing shift, the trigger window, relativistic and instrumental terms, sensitivities and an error budget.  The headline result is a flight time from the \ND{} face to the \FD{} face of \SI{2700.250552}{\micro s}, i.e.\ \num{172816.035} ticks, and a total offset including the 141-turn Main Injector shift of \num{272736} ticks.  The 2013 Mathematica notebook and the 2014 note \cite{norman2014} are reproduced to $10^{-9}$ and their superseded geometries are compared with the surveyed result in an appendix.  All computations are performed by the \code{gps-tof} package \cite{gpstof}; the tables of this note are generated from its JSON report.
+This note derives, in full, the straight-line distances between the NuMI target, the NOvA Near Detector (\ND), the NOvA Far Detector (\FD) at Ash River and the MINOS Far Detector at Soudan, and the corresponding neutrino times of flight in SI units and in \SI{64}{MHz} NOvA clock ticks.  Five coordinate systems are used and written out explicitly: a spherical Earth, WGS84 geodetic coordinates and the Earth-centred Earth-fixed (ECEF) frame, the Fermilab Site Coordinate System (a double stereographic projection), the NuMI beamline system with origin MCZERO in which the Fermilab alignment group surveyed both NOvA upstream-face centres, and a beam-axis frame used for off-axis and opening angles.  The target is taken from the 1998 NuMI Technical Design Report beam sheet; the detector endpoints are the surveyed face centres.  Two further sites, points \SI{200}{ft} below the surface of Lake Vermilion and \SI{100}{ft} below that of Lake Superior at Two Harbors, are carried through the same chain.  Every correction between the reference model and the final result is tabulated, together with chord geometry, the Main Injector timing shift, the trigger window, relativistic and instrumental terms, sensitivities and an error budget.  The headline result is a flight time from the \ND{} face to the \FD{} face of \SI{2700.250552}{\micro s}, i.e.\ \num{172816.035} ticks, and a total offset from the GPS timestamp, including the 141-turn Main Injector shift and a measured \SI{218}{\micro s} offset to the \ND{}, of \num{286688} ticks.  With the beam crossing the \ND{} face \SI{1779.256}{\micro s} after the GPS timestamp, the beam strikes the NuMI target at \SI{1775.939}{\micro s}.  The 2013 Mathematica notebook and the 2014 note \cite{norman2014} are reproduced to $10^{-9}$ and their superseded geometries are compared with the surveyed result in an appendix.  All computations are performed by the \code{gps-tof} package \cite{gpstof}; the tables of this note are generated from its JSON report.
 \end{abstract}
 
 \tableofcontents
@@ -297,7 +297,7 @@ t=\frac{L}{c},\qquad n=f_{\rm clk}\,t,\qquad f_{\rm clk}=\SI{64}{MHz},
 so one tick is \SI{15.625}{ns} or \SI{4.684}{m} of light path.  The legacy Global Trigger unit of \SI{500}{ns} is also given.  Table~\ref{tab:timing} lists the results for the surveyed geometry; the integer tick count uses round-to-nearest and the residual is the difference between the integer and the exact value.
 
 \begin{table}[htbp]\centering\scriptsize
-\caption{Flight times for the surveyed geometry.  ``total'' includes the Main Injector shift of Sec.~\ref{sec:mi}.}
+\caption{Flight times for the surveyed geometry.  ``total'' includes the Main Injector shift of Sec.~\ref{sec:mi} and the measured \SI{218}{\micro s} GPS offset of Sec.~\ref{sec:gps}.}
 \label{tab:timing}
 \resizebox{\textwidth}{!}{\begin{tabular}{p{5.2cm}rrrrrrr}
 \toprule
@@ -328,21 +328,21 @@ turns & buckets/turn & $f_{\rm RF}$ (MHz) & $T_{\rm rev}$ (\textmu{}s) & ticks/t
 \end{table}
 
 \subsection{Combined offset and trigger window}
-The total offset of the \FD{} trigger relative to MIBS\,\$74 is $n_{\rm tot}=n_{\rm ToF}+n_{\rm MI}$ (Table~\ref{tab:total}); the Sagnac term is reported but not added.  The window of Eq.~\eqref{eq:window} in ticks is given in Table~\ref{tab:window}; a \SI{50}{\micro s} window spans \num{3200} ticks and overlaps one or two \SI{50}{\micro s} microslices, so a recorded beam event is up to \SI{100}{\micro s} wide.
+A measurement of the beam arrival at the \ND{} shows that, beyond the 141 turns, the beam crosses the \ND{} upstream face a further $\Delta t_{\rm meas}=\SI{218}{\micro s}$ after the GPS timestamp, so the absolute delay from the GPS timestamp to the beam at the \ND{} face is $\Delta t_{\rm MI}+\Delta t_{\rm meas}=\SI{\gpsanchorus}{\micro s}$ (Sec.~\ref{sec:gps}).  The total offset of the \FD{} trigger relative to the GPS timestamp is $n_{\rm tot}=n_{\rm ToF}+n_{\rm MI}+n_{\rm meas}$ (Table~\ref{tab:total}); the Sagnac term is reported but not added.  The window of Eq.~\eqref{eq:window} in ticks is given in Table~\ref{tab:window}; a \SI{50}{\micro s} window spans \num{3200} ticks and overlaps one or two \SI{50}{\micro s} microslices, so a recorded beam event is up to \SI{100}{\micro s} wide.
 
 \begin{table}[htbp]\centering\small
-\caption{Combined offset, \ND{} face $\to$ \FD{} face plus the MI shift.}
+\caption{Combined offset, \ND{} face $\to$ \FD{} face plus the MI shift and the measured \SI{218}{\micro s} GPS offset.}
 \label{tab:total}
-\begin{tabular}{rrrrr}
+\begin{tabular}{rrrrrr}
 \toprule
-$n_{\rm ToF}$ & $n_{\rm MI}$ & $n_{\rm tot}$ & integer & residual (ns) \\
+$n_{\rm ToF}$ & $n_{\rm MI}$ & $n_{\rm meas}$ & $n_{\rm tot}$ & integer & residual (ns) \\
 \midrule
 \input{generated/total} \\
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{table}[htbp]\centering\small
-\caption{Trigger window $[t-\SI{20}{\micro s},\,t+\SI{30}{\micro s})$ in ticks after $t_0$, relative to the flight time alone and to the flight time plus the MI shift.}
+\caption{Trigger window $[t-\SI{20}{\micro s},\,t+\SI{30}{\micro s})$ in ticks after $t_0$, relative to the flight time alone and to the flight time plus the MI shift and the measured GPS offset.}
 \label{tab:window}
 \resizebox{\textwidth}{!}{\begin{tabular}{rrrrrc}
 \toprule
@@ -350,6 +350,36 @@ ToF low & ToF high & total low & total high & ticks/microslice & microslices ove
 \midrule
 \input{generated/window} \\
 \bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Beam timeline relative to the GPS timestamp}
+\label{sec:gps}
+The measured epoch fixes when the beam crosses the \ND{} upstream face: $t_{\rm ND}=\Delta t_{\rm MI}+\Delta t_{\rm meas}$ after the GPS timestamp.  Since the neutrinos leave the target and travel at $c$ along straight chords, the beam is at the target at
+\begin{equation}
+t_{\rm tgt}=t_{\rm ND}-\frac{L_{\rm tgt\to ND}}{c},
+\end{equation}
+and crosses any other site $X$ at $t_X=t_{\rm tgt}+L_{\rm tgt\to X}/c$ (Tables~\ref{tab:gpsanchor} and \ref{tab:gpstimeline}).  The proton bunch therefore strikes the NuMI target \SI{\gpstargetus}{\micro s} (\num{\gpstargetticks} ticks) after the GPS timestamp, with a $1\sigma$ uncertainty of \SI{\gpsanchorsigmans}{ns} (\num{\gpsanchorsigmaticks} ticks).  That uncertainty is the \SI{50}{ns} of the measurement alone: the measured quantity is the absolute GPS$\to$\ND{} delay, so the Main Injector RF term does not enter, and the \SI{1}{m} survey uncertainty of the target and \ND{} positions adds at most \SI{3.3}{ns} per metre along the chord, which is neglected here.  The time $t_{\rm FD}$ obtained this way differs from $t_{\rm ND}$ plus the \ND{}$\to$\FD{} chord time of Table~\ref{tab:total} by about \SI{10}{ns}, because the \ND{} face does not lie on the target$\to$\FD{} chord.  The flight of the parent mesons at $\beta<1$ before decay and the neutrino-mass delay are below \SI{1}{ns} over the \SI{994}{m} target$\to$\ND{} path and are neglected.
+
+\begin{table}[htbp]\centering\small
+\caption{Measured GPS epoch at the \ND{} face and the derived target epoch (\textmu{}s after the GPS timestamp).}
+\label{tab:gpsanchor}
+\begin{tabular}{rrrrrr}
+\toprule
+$\Delta t_{\rm MI}$ & $\Delta t_{\rm meas}$ & $t_{\rm ND}$ & $L_{\rm tgt\to ND}$ (m) & $L_{\rm tgt\to ND}/c$ & $t_{\rm tgt}$ \\
+\midrule
+\input{generated/gps_anchor} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Beam crossing times after the GPS timestamp, propagated from the target.}
+\label{tab:gpstimeline}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrr}
+\toprule
+site & $L$ from target (m) & $t$ (\textmu{}s) & ticks & integer & $t-t_{\rm ND}$ (\textmu{}s) \\
+\midrule
+\input{generated/gps_timeline}
 \end{tabular}}
 \end{table}
 
@@ -500,7 +530,7 @@ quantity & this note & reference & difference \\
 \end{table}
 
 \section{Sensitivities and error budget}
-Numerical partial derivatives of the \ND{} $\to$ \FD{} chord with respect to each input are given in Table~\ref{tab:sens}; the gradient of $L$ with respect to an endpoint position is the unit chord vector, so an endpoint error of $\sigma$ metres along the chord is worth $\sigma$ metres of $L$ (\SI{3.34}{ns/m}).  The error budget (Table~\ref{tab:budget}) combines the declared $1\sigma$ uncertainties in quadrature and lists conventions and neglected terms separately.  With both faces surveyed, the budget is dominated by the RF-frequency term of the Main Injector shift; combined items: \input{generated/budget_rss}.
+Numerical partial derivatives of the \ND{} $\to$ \FD{} chord with respect to each input are given in Table~\ref{tab:sens}; the gradient of $L$ with respect to an endpoint position is the unit chord vector, so an endpoint error of $\sigma$ metres along the chord is worth $\sigma$ metres of $L$ (\SI{3.34}{ns/m}).  The error budget (Table~\ref{tab:budget}) combines the declared $1\sigma$ uncertainties in quadrature and lists conventions and neglected terms separately.  With both faces surveyed, the budget is dominated by the \SI{\pm 50}{ns} uncertainty of the measured \SI{218}{\micro s} GPS offset, followed by the RF-frequency term of the Main Injector shift.  The two are combined as independent, which is conservative: the offset was measured as the absolute GPS$\to$\ND{} delay less the nominal 141 turns, so an RF error is largely absorbed into it.  Combined items: \input{generated/budget_rss}.
 
 \begin{table}[htbp]\centering\scriptsize
 \caption{Sensitivities of the \ND{} $\to$ \FD{} chord.}
@@ -524,7 +554,7 @@ source & ns & ticks & type & combined \\
 \end{table}
 
 \section{Summary}
-Table~\ref{tab:baselines} collects all baselines.  For the surveyed \ND{} and \FD{} faces the flight path is \SI{809514.750}{m}, the flight time \SI{2700.250552}{\micro s} = \num{172816.035} ticks, and the total offset with the 141-turn Main Injector shift \num{272736.417} ticks, i.e.\ \num{272736} ticks when rounded (residual \SI{-6.5}{ns}).  From the target the \FD{} face is \SI{810509.171}{m} (\num{173028.325} ticks) and the \ND{} face \SI{994.424}{m} (\num{212.291} ticks).  The \ND{} and \FD{} are \num{12.19} and \num{14.55}~mrad off the Soudan axis, on the same side (clock \ang{-107} and \ang{-111}), and the \ND{} face spans \num{4.04}~mrad at the target.  Chords from the target to the lake points are \SI{739879.956}{m} (Lake Vermilion, \num{157950.328} ticks) and \SI{633442.910}{m} (Two Harbors, \num{135228.039} ticks).  Open items are the as-built MCZERO and target positions (about \SI{1}{m} along the beam) and the lake-level datums.
+Table~\ref{tab:baselines} collects all baselines.  For the surveyed \ND{} and \FD{} faces the flight path is \SI{809514.750}{m}, the flight time \SI{2700.250552}{\micro s} = \num{172816.035} ticks, and the total offset from the GPS timestamp with the 141-turn Main Injector shift and the measured \SI{218}{\micro s} offset \num{286688.417} ticks, i.e.\ \num{286688} ticks when rounded (residual \SI{-6.5}{ns}).  The beam crosses the \ND{} face \SI{1779.256}{\micro s} and the target \SI{1775.939}{\micro s} after the GPS timestamp.  From the target the \FD{} face is \SI{810509.171}{m} (\num{173028.325} ticks) and the \ND{} face \SI{994.424}{m} (\num{212.291} ticks).  The \ND{} and \FD{} are \num{12.19} and \num{14.55}~mrad off the Soudan axis, on the same side (clock \ang{-107} and \ang{-111}), and the \ND{} face spans \num{4.04}~mrad at the target.  Chords from the target to the lake points are \SI{739879.956}{m} (Lake Vermilion, \num{157950.328} ticks) and \SI{633442.910}{m} (Two Harbors, \num{135228.039} ticks).  Open items are the as-built MCZERO and target positions (about \SI{1}{m} along the beam) and the lake-level datums.
 
 \begin{table}[htbp]\centering\scriptsize
 \caption{All baselines of the configuration.  ``total'' adds the MI shift; the last column is the opening angle between the chord and the beam axis.}

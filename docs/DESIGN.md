@@ -34,7 +34,19 @@ writes down every correction so that each number in the result can be traced to 
 6. **Ticks.**  `n = t · f_clock`, with the integer convention (round/floor/ceil) selectable
    and the residual reported in ns.
 7. **Timing shifts.**  Fixed offsets (e.g. 141 Main Injector turns of 588 buckets at the
-   flat-top RF) are added to the flight time to form the total offset.
+   flat-top RF) are added to the flight time to form the total offset.  For NOvA the list
+   also holds the measured 218 µs residual between the GPS timestamp and the beam at the ND
+   face (141 turns + 218 µs = 1779.256 µs), so the total is relative to the GPS timestamp.
+7a. **GPS timeline (`timing_anchor`).**  A measured epoch at one site (ND face) defines the
+   beam timeline.  Decision: propagate from the beam origin (target), not from the anchor,
+   because the neutrinos are produced at the target and the ND is off the target -> FD chord:
+   `t_target = t_ND − L(target→ND)/c`, `t_X = t_target + L(target→X)/c`.  For the FD this
+   differs from `t_ND + L(ND→FD)/c` by about 10 ns.  Meson flight at β<1 over the decay
+   region and the neutrino-mass delay are < 1 ns over the 994 m target → ND path and are
+   neglected.  The measured offset carries ±50 ns (1σ); the anchor σ is set to 50 ns explicitly
+   because the measured quantity is the absolute GPS→ND delay, so the MI RF term cancels there
+   (baseline budgets still list both, as independent, which is conservative).  The anchor epoch defaults to the sum of the timing shifts so the two cannot
+   disagree; an explicit `us:` overrides it.
 8. **Opening angles.**  For two chords sharing a vertex site (target → ND and target → FD)
    the angle is computed from the fully corrected ECEF endpoints, decomposed into azimuth
    and elevation differences at the vertex, and expressed as the transverse distance of each

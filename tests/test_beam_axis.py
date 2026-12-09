@@ -131,12 +131,13 @@ def test_surveyed_faces_in_the_mczero_beamline_frame(nova):
     b = compute_baseline(nova, Baseline("nd", "fd"))
     assert b["result"]["L_m"] == pytest.approx(809514.750, abs=0.002)
     assert b["result"]["ticks"] == pytest.approx(172816.035, abs=0.002)
-    assert b["total"]["ticks_int"] == 272736
+    assert b["total"]["ticks_int"] == 286688      # 141 MI turns + measured 218 µs + ToF
 
 
 def test_axis_position_polar_form_and_validation():
     base = load_yaml(ROOT / "config" / "nova.yaml")
     d = dict(base)
+    d.pop("timing_anchor", None)
     d["sites"] = [s for s in base["sites"] if s["id"] in ("target", "minos-fd")] + [
         {"name": "P", "id": "p", "axis_position": {"along_m": 1000.0, "off_axis_mrad": 14.6, "clock_deg": -90.0}}]
     d["baselines"] = [{"from": "target", "to": "p"}]

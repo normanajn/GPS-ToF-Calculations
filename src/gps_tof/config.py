@@ -178,6 +178,9 @@ def merge(config_path: Optional[Path], cli: Dict[str, Any], environ: Optional[Di
         data["opening_angles"] = [parse_angle_spec(x) for x in cli["angle"]]
     if cli.get("no_timing_shifts"):
         data["timing_shifts"] = []
+        ta = data.get("timing_anchor")
+        if ta and ta.get("us") is None and ta.get("seconds") is None:
+            data.pop("timing_anchor")   # its epoch was the sum of the shifts just removed
     for k in RUN_KEYS:
         if cli.get(k) is not None:
             run[k] = cli[k]

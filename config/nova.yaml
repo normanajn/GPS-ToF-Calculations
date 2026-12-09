@@ -238,3 +238,20 @@ timing_shifts:
     rf_hz: 53.1034e+6
     rf_uncertainty_hz: 1000.0
     notes: "beam relative to MIBS $74 moved by 141 MI revolutions; flat-top RF"
+  - name: "Measured GPS -> ND residual offset"
+    seconds: 218.0e-6
+    uncertainty_us: 0.050    # ±50 ns (1σ), measurement
+    notes: "measured: GPS timestamp to beam at the ND upstream face is 141 MI turns + 218 µs (about 1779 µs)"
+
+# Measured epoch: the beam crosses the ND upstream face at the sum of the timing shifts
+# (141 turns + 218 µs) after the GPS timestamp.  The target time follows by subtracting
+# the target -> ND flight time; every other site by adding its target -> site flight time.
+timing_anchor:
+  name: "GPS timestamp -> beam at the ND upstream face (measured)"
+  site: nd
+  origin: target
+  # us: 1779.251        # set to override the sum of the timing shifts
+  # The measurement is of the absolute GPS -> ND delay (218 µs is that minus the nominal 141 turns),
+  # so the MI RF-frequency term cancels in the ND epoch: σ = 50 ns, not the 58 ns quadrature sum
+  # of the shift uncertainties that would be used if this line were removed.
+  uncertainty_us: 0.050
