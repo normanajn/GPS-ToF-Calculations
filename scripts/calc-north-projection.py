@@ -37,6 +37,8 @@ def az_el(lat, lon, d):
 # Beam Dir
 d = tuple(y - x for x, y in zip(ecef(*tgt), ecef(*fd)))
 
+#
+# Now take the projects of the beam direction to the local azimuth
 print("L      = %.1f m" % math.sqrt(sum(c * c for c in d)))
 print("target: az %.4f  el %.4f" % az_el(tgt[0], tgt[1], d))
 print("Soudan: az %.4f  el %.4f" % az_el(fd[0], fd[1], d))
